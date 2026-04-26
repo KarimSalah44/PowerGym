@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="HR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=yes">
+<title>PowerGym</title>
+<!-- Font Awesome 6 (Professional Icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c0c;--bg2:#0f0f0f;--bg3:#161616;--card:#1a1a1a;--card2:#212121;
+  --border:#2a2a2a;--border2:#353535;
+  --accent:#ff6b00;--accent2:#e55c00;
+  --red:#ef4444;--green:#22c55e;--blue:#3b82f6;
+  --yellow:#f59e0b;--purple:#8b5cf6;--teal:#14b8a6;
+  --text:#f5f5f5;--text2:#a0a0a0;--muted:#555;--subtle:#1e1e1e;
+  --sw:260px;
+}
+html[data-theme=red]   {--accent:#ef4444;--accent2:#dc2626;}
+html[data-theme=blue]  {--accent:#3b82f6;--accent2:#2563eb;}
+html[data-theme=green] {--accent:#22c55e;--accent2:#16a34a;}
+html[data-theme=purple]{--accent:#8b5cf6;--accent2:#7c3aed;}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html[lang=ar] body{font-family:'Cairo',sans-serif;}
+html[lang=en] body{font-family:'Inter',sans-serif;}
+body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:10px;}
+
+/* LOADING */
+#LS{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;gap:14px;}
+.spin{width:42px;height:42px;border-radius:50%;border:3px solid var(--border2);border-top-color:var(--accent);animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* AUTH */
+#AS{display:none;position:fixed;inset:0;z-index:1000;background:var(--bg);align-items:center;justify-content:center;padding:20px;overflow-y:auto;}
+#AS.show{display:flex;}
+.ac{background:var(--card);border:1px solid var(--border2);border-radius:24px;padding:32px 26px;width:100%;max-width:400px;animation:fup .35s ease;}
+.alogo{text-align:center;margin-bottom:28px;}
+.aico{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent2));font-size:30px;color:#fff;margin-bottom:12px;}
+.alogo h1{font-size:22px;font-weight:900;color:var(--accent);}
+.alogo p{font-size:12px;color:var(--text2);margin-top:4px;}
+/* Hide register tab - we only want login */
+.atabs{display:none;}
+.afm{display:flex;flex-direction:column;gap:16px;}
+.ig{display:flex;flex-direction:column;gap:6px;}
+.ig label{font-size:11px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.6px;}
+.ai{background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:.2s;width:100%;}
+.ai:focus{border-color:var(--accent);}
+.abtn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:.2s;margin-top:8px;}
+.abtn:hover{opacity:.9;}
+.abtn:disabled{opacity:.5;cursor:not-allowed;}
+.aerr{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:10px 14px;color:var(--red);font-size:12px;display:none;}
+
+/* APP */
+#APP{display:none;}
+#APP.show{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+#SB{position:fixed;top:0;bottom:0;width:var(--sw);background:var(--bg2);display:flex;flex-direction:column;z-index:200;transition:transform .3s ease;border-left:1px solid var(--border);}
+html[lang=ar] #SB{right:0;border-left:1px solid var(--border);}
+html[lang=en] #SB{left:0;border-right:1px solid var(--border);}
+@media(max-width:768px){
+  #SB{width:280px;box-shadow:0 0 30px rgba(0,0,0,.5);}
+  html[lang=ar] #SB{transform:translateX(100%);}
+  html[lang=en] #SB{transform:translateX(-100%);}
+  html[lang=ar] #SB.open{transform:translateX(0);}
+  html[lang=en] #SB.open{transform:translateX(0);}
+}
+.sov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:190;}
+.sov.show{display:block;}
+.stop{padding:20px 16px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.gico{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;flex-shrink:0;}
+.gnm{font-size:14px;font-weight:900;color:var(--text);}
+.gsub{font-size:10px;color:var(--text2);margin-top:2px;}
+nav{flex:1;padding:12px 10px;overflow-y:auto;}
+.nlbl{font-size:10px;font-weight:800;color:var(--muted);padding:14px 10px 6px;text-transform:uppercase;letter-spacing:1.5px;}
+.ni{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--text2);font-size:13px;font-weight:600;border:none;background:transparent;width:100%;transition:.15s;margin-bottom:2px;font-family:inherit;position:relative;}
+html[lang=ar] .ni{text-align:right;}
+html[lang=en] .ni{text-align:left;}
+.ni:hover{background:var(--subtle);color:var(--text);}
+.ni.on{background:rgba(255,107,0,.12);color:var(--accent);border:1px solid rgba(255,107,0,.2);}
+.ni .ic{font-size:16px;width:22px;text-align:center;flex-shrink:0;}
+.nbdg{background:var(--red);color:#fff;font-size:10px;border-radius:30px;padding:2px 8px;font-weight:800;}
+html[lang=ar] .nbdg{margin-right:auto;}
+html[lang=en] .nbdg{margin-left:auto;}
+.sftr{padding:12px 16px;border-top:1px solid var(--border);}
+.urow{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--subtle);border-radius:10px;cursor:pointer;}
+.urow:hover{background:var(--border);}
+.uav{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0;}
+.unm{font-size:12px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.uml{font-size:10px;color:var(--text2);}
+
+/* MAIN */
+#MN{flex:1;display:flex;flex-direction:column;min-height:100vh;}
+html[lang=ar] #MN{margin-right:var(--sw);}
+html[lang=en] #MN{margin-left:var(--sw);}
+@media(max-width:768px){html[lang=ar] #MN,html[lang=en] #MN{margin:0;}}
+
+/* TOPBAR */
+#TB{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:rgba(15,15,15,.96);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100;gap:12px;}
+.tbl{display:flex;align-items:center;gap:12px;}
+.mbtn{display:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:var(--subtle);border:none;cursor:pointer;color:var(--text);font-size:20px;}
+@media(max-width:768px){.mbtn{display:flex;}}
+.tt h2{font-size:16px;font-weight:900;}
+.tt p{font-size:11px;color:var(--text2);}
+.tbr{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.srch{display:flex;align-items:center;gap:8px;background:var(--subtle);border:1.5px solid var(--border);border-radius:10px;padding:8px 12px;position:relative;}
+.srch:focus-within{border-color:var(--accent);}
+.srch input{background:transparent;border:none;outline:none;color:var(--text);font-size:13px;width:150px;font-family:inherit;}
+.srch input::placeholder{color:var(--muted);}
+.srch .clear-search{color:var(--text2);cursor:pointer;font-size:14px;display:none;}
+.srch .clear-search.show{display:block;}
+@media(max-width:580px){.srch{display:none;}}
+.ltg{display:flex;background:var(--subtle);border:1.5px solid var(--border);border-radius:10px;overflow:hidden;}
+.lbtn{padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;border:none;background:transparent;color:var(--text2);transition:.2s;font-family:inherit;}
+.lbtn.on{background:var(--accent);color:#fff;}
+.qadd{display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;transition:.2s;white-space:nowrap;}
+.qadd:hover{opacity:.88;}
+@media(max-width:460px){.qadd .ql{display:none;}.qadd{padding:8px 12px;}}
+
+/* CONTENT */
+#CT{flex:1;padding:20px;overflow-y:auto;}
+@media(max-width:580px){#CT{padding:14px;}}
+.pg{display:none;}
+.pg.on{display:block;animation:fup .28s ease;}
+@keyframes fup{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sin{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+
+/* STAT CARDS */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px;}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;position:relative;overflow:hidden;transition:.2s;border-top:3px solid transparent;}
+.sc:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.4);}
+.sc::after{display:none;} /* Removed quarter circle */
+.o{border-top-color:var(--accent);}
+.g{border-top-color:var(--green);}
+.b{border-top-color:var(--blue);}
+.r{border-top-color:var(--red);}
+.p{border-top-color:var(--purple);}
+.tl{border-top-color:var(--teal);}
+.sc-ico{font-size:24px;margin-bottom:16px;color:var(--text2);}
+.sc-v{font-size:32px;font-weight:900;line-height:1.2;}
+.o .sc-v{color:var(--accent);}.g .sc-v{color:var(--green);}.b .sc-v{color:var(--blue);}
+.r .sc-v{color:var(--red);}.p .sc-v{color:var(--purple);}.tl .sc-v{color:var(--teal);}
+.sc-l{font-size:12px;color:var(--text2);margin-top:6px;}
+.sc-s{font-size:11px;margin-top:4px;color:var(--text2);}
+.up{color:var(--green)!important;}.dn{color:var(--red)!important;}
+
+/* SECTION HEADER */
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+.sh h3{font-size:15px;font-weight:800;}
+
+/* TABLE */
+.tc{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.tsc{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;min-width:520px;}
+thead tr{background:var(--card2);border-bottom:1px solid var(--border);}
+th{padding:12px 16px;font-size:10px;color:var(--text2);font-weight:800;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;}
+html[lang=ar] th{text-align:right;}
+html[lang=en] th{text-align:left;}
+td{padding:12px 16px;font-size:13px;border-bottom:1px solid rgba(45,45,45,.5);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:rgba(255,107,0,.04);}
+
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;padding:4px 10px;border-radius:40px;font-size:11px;font-weight:800;white-space:nowrap;}
+.bg{background:rgba(34,197,94,.1);color:var(--green);border:1px solid rgba(34,197,94,.2);}
+.br{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2);}
+.bo{background:rgba(255,107,0,.1);color:var(--accent);border:1px solid rgba(255,107,0,.2);}
+.bb{background:rgba(59,130,246,.1);color:var(--blue);border:1px solid rgba(59,130,246,.2);}
+.bp{background:rgba(139,92,246,.1);color:var(--purple);border:1px solid rgba(139,92,246,.2);}
+.bt{background:rgba(20,184,166,.1);color:var(--teal);border:1px solid rgba(20,184,166,.2);}
+.by{background:rgba(245,158,11,.1);color:var(--yellow);border:1px solid rgba(245,158,11,.2);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:.18s;font-family:inherit;white-space:nowrap;}
+.btn:hover{opacity:.88;}
+.bto{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;}
+.btg{background:transparent;border:1.5px solid var(--border);color:var(--text);}
+.btg:hover{background:var(--subtle);}
+.btr{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2);}
+.bts{padding:5px 12px;font-size:12px;border-radius:8px;}
+
+/* AVATAR */
+.av{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;}
+
+/* MODAL */
+.mov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:500;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px);}
+.mov.open{display:flex;}
+.mb{background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:24px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;animation:sin .22s ease;}
+.mb h3{font-size:18px;font-weight:900;margin-bottom:20px;}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fgr{display:flex;flex-direction:column;gap:6px;}
+.fgr.full{grid-column:span 2;}
+@media(max-width:480px){.fg{grid-template-columns:1fr;}.fgr.full{grid-column:span 1;}}
+.fl{font-size:11px;color:var(--text2);font-weight:800;text-transform:uppercase;letter-spacing:.5px;}
+.fi{background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:.2s;width:100%;}
+.fi:focus{border-color:var(--accent);}
+.mft{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+
+/* ALERTS */
+.alrt{border-radius:12px;padding:12px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;font-size:13px;}
+.alrt-r{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2);}
+.alrt-y{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);}
+.alrt-o{background:rgba(255,107,0,.07);border:1px solid rgba(255,107,0,.2);}
+
+/* RENEWAL CARDS */
+.rng{display:grid;gap:12px;}
+.rnc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px;transition:.18s;cursor:pointer;}
+.rnc:hover{border-color:var(--accent);}
+.rdb{width:60px;height:60px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;}
+.rd-r{background:rgba(239,68,68,.1);color:var(--red);border:1.5px solid rgba(239,68,68,.2);}
+.rd-y{background:rgba(245,158,11,.1);color:var(--yellow);border:1.5px solid rgba(245,158,11,.2);}
+.rd-o{background:rgba(255,107,0,.1);color:var(--accent);border:1.5px solid rgba(255,107,0,.2);}
+.rd-g{background:rgba(34,197,94,.1);color:var(--green);border:1.5px solid rgba(34,197,94,.2);}
+.rdn{font-size:24px;line-height:1;}
+.rdl{font-size:10px;opacity:.75;}
+.rni{flex:1;min-width:0;}
+.rnn{font-size:15px;font-weight:800;}
+.rns{font-size:11px;color:var(--text2);margin-top:4px;}
+.rne{font-size:11px;color:var(--text2);margin-top:4px;}
+
+/* CHART */
+.cw{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:24px;}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.ch h4{font-size:15px;font-weight:800;}
+.ca{height:180px;display:flex;align-items:flex-end;gap:8px;padding-bottom:28px;position:relative;}
+.cbw{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;}
+.cb{width:100%;border-radius:6px 6px 0 0;min-height:4px;cursor:pointer;transition:height .7s ease;}
+.cb:hover{filter:brightness(1.2);}
+.cbl{font-size:10px;color:var(--text2);text-align:center;position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;}
+
+/* PLANS */
+.plg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:24px;}
+.plc{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:18px;position:relative;transition:.18s;}
+.plc:hover{transform:translateY(-3px);}
+.pln{font-size:18px;font-weight:900;margin-bottom:6px;}
+.pld{font-size:11px;color:var(--text2);margin-bottom:14px;}
+.plp{font-size:26px;font-weight:900;}
+.pldr{font-size:11px;color:var(--text2);margin-top:4px;}
+.pldel{position:absolute;top:10px;left:10px;}
+html[lang=en] .pldel{right:10px;left:auto;}
+
+/* PROFILE */
+.prh{background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:14px;padding:22px;margin-bottom:20px;display:flex;align-items:center;gap:16px;}
+.prav{width:60px;height:60px;border-radius:16px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;flex-shrink:0;}
+.prnm{font-size:20px;font-weight:900;color:#fff;}
+.prmt{font-size:12px;color:rgba(255,255,255,.75);margin-top:4px;}
+.prsg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px;}
+.prs{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;}
+.prsv{font-size:20px;font-weight:900;color:var(--accent);}
+.prsl{font-size:10px;color:var(--text2);margin-top:4px;}
+.shi{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--bg3);border-radius:10px;margin-bottom:6px;font-size:13px;}
+
+/* SHIFTS */
+.shg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+.shc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;}
+.shh{display:flex;justify-content:space-between;align-items:start;margin-bottom:6px;}
+.shtl{font-size:15px;font-weight:800;}
+.shti{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:14px;}
+.ssi{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg3);border-radius:10px;margin-bottom:6px;}
+.ssn{font-size:13px;font-weight:700;}
+.ssr{font-size:10px;color:var(--text2);}
+
+/* PAY SUMMARY */
+.psg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px;}
+.psc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center;}
+.psv{font-size:26px;font-weight:900;color:var(--accent);}
+.psl{font-size:12px;color:var(--text2);margin-top:6px;}
+
+/* REPORT */
+.rpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:16px;}
+.rpc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;}
+.rpc h4{font-size:14px;font-weight:800;margin-bottom:16px;}
+.br{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.brl{font-size:12px;color:var(--text2);width:110px;flex-shrink:0;}
+html[lang=ar] .brl{text-align:right;}
+html[lang=en] .brl{text-align:left;}
+.brt{flex:1;background:var(--bg3);border-radius:4px;height:6px;}
+.brf{height:100%;border-radius:4px;}
+.brn{font-size:12px;font-weight:800;width:30px;}
+
+/* SETTINGS */
+.setg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;}
+.setc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;}
+.setc h4{font-size:14px;font-weight:800;margin-bottom:18px;color:var(--accent);display:flex;align-items:center;gap:8px;}
+.setr{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.thsw{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+.tsw{width:32px;height:32px;border-radius:50%;cursor:pointer;transition:.2s;border:2px solid transparent;}
+.tsw.on{border-color:#fff;transform:scale(1.2);box-shadow:0 0 12px currentColor;}
+
+/* SCHEDULE */
+.schw{overflow-x:auto;border-radius:14px;}
+.schg{display:grid;grid-template-columns:70px repeat(7,minmax(90px,1fr));gap:2px;background:var(--border);min-width:700px;}
+.schh{background:var(--card2);padding:10px 4px;font-size:10px;font-weight:800;color:var(--text2);text-align:center;letter-spacing:.5px;}
+.scht{background:var(--card2);padding:8px 4px;font-size:11px;color:var(--text2);text-align:center;display:flex;align-items:center;justify-content:center;}
+.schc{background:var(--card);min-height:60px;padding:4px;}
+.schc:hover{background:var(--subtle);}
+.scci{border-radius:6px;padding:5px 6px;font-size:10px;font-weight:800;margin-bottom:3px;line-height:1.3;}
+
+/* MROW */
+.mrow{display:flex;align-items:center;gap:10px;}
+.mrow .mn{font-weight:700;font-size:13px;}
+.mrow .mp{font-size:10px;color:var(--text2);}
+
+/* EMPTY */
+.empty{text-align:center;padding:48px 20px;color:var(--text2);}
+.empty .ei{font-size:48px;margin-bottom:12px;opacity:.5;}
+
+/* FILTER BTNS */
+.ftabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center;}
+.tos{background:var(--card2);border:1px solid var(--border2);border-radius:12px;padding:12px 20px;font-size:13px;font-weight:700;animation:fup .28s ease;max-width:320px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.3);}
+.tos.ok{border-color:rgba(34,197,94,.4);color:var(--green);}
+.tos.er{border-color:rgba(239,68,68,.4);color:var(--red);}
+</style>
+</head>
+<body>
+
+<div id="LS"><div class="spin"></div><div id="ltxt" style="font-size:13px;color:#888;font-weight:600"></div></div>
+
+<!-- AUTH -->
+<div id="AS">
+  <div class="ac">
+    <div class="alogo">
+      <div class="aico" id="aico"><i class="fas fa-dumbbell"></i></div>
+      <h1 id="agn">PowerGym</h1>
+      <p id="asub"></p>
+    </div>
+    <!-- Tabs removed - only login -->
+    <div class="aerr" id="aerr"></div>
+    <div class="afm">
+      <div class="ig"><label id="al-e"></label><input class="ai" id="ai-e" type="email" autocomplete="email"></div>
+      <div class="ig"><label id="al-p"></label><input class="ai" id="ai-p" type="password" autocomplete="current-password"></div>
+      <button class="abtn" id="asub-btn" onclick="doAuth()"></button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="APP">
+  <div class="sov" id="sov" onclick="closeSB()"></div>
+  <div id="SB">
+    <div class="stop">
+      <div class="gico" id="gico"><i class="fas fa-dumbbell"></i></div>
+      <div><div class="gnm" id="gnm">PowerGym</div><div class="gsub" id="gsub"></div></div>
+    </div>
+    <nav id="nav">
+      <div class="nlbl" id="nl-m"></div>
+      <button class="ni on" onclick="go('dashboard',this)"><span class="ic"><i class="fas fa-chart-pie"></i></span><span id="ni-d"></span></button>
+      <div class="nlbl" id="nl-mb"></div>
+      <button class="ni" onclick="go('members',this)"><span class="ic"><i class="fas fa-users"></i></span><span id="ni-mb"></span></button>
+      <button class="ni" onclick="go('renewals',this)"><span class="ic"><i class="fas fa-bell"></i></span><span id="ni-rn"></span><span class="nbdg" id="rnbdg" style="display:none">0</span></button>
+      <button class="ni" onclick="go('subscriptions',this)"><span class="ic"><i class="fas fa-ticket-alt"></i></span><span id="ni-su"></span></button>
+      <div class="nlbl" id="nl-sc"></div>
+      <button class="ni" onclick="go('classes',this)"><span class="ic"><i class="fas fa-dumbbell"></i></span><span id="ni-cl"></span></button>
+      <button class="ni" onclick="go('schedule',this)"><span class="ic"><i class="fas fa-calendar-alt"></i></span><span id="ni-sk"></span></button>
+      <div class="nlbl" id="nl-st"></div>
+      <button class="ni" onclick="go('staff',this)"><span class="ic"><i class="fas fa-user-tie"></i></span><span id="ni-sf"></span></button>
+      <button class="ni" onclick="go('shifts',this)"><span class="ic"><i class="fas fa-clock"></i></span><span id="ni-sh"></span></button>
+      <div class="nlbl" id="nl-fi"></div>
+      <button class="ni" onclick="go('payments',this)"><span class="ic"><i class="fas fa-money-bill-wave"></i></span><span id="ni-py"></span></button>
+      <button class="ni" onclick="go('reports',this)"><span class="ic"><i class="fas fa-chart-bar"></i></span><span id="ni-rp"></span></button>
+      <div class="nlbl" id="nl-sy"></div>
+      <button class="ni" onclick="go('settings',this)"><span class="ic"><i class="fas fa-cog"></i></span><span id="ni-se"></span></button>
+    </nav>
+    <div class="sftr">
+      <div class="urow">
+        <div class="uav" id="uav">G</div>
+        <div style="flex:1;min-width:0"><div class="unm" id="unm">—</div><div class="uml" id="uml">—</div></div>
+        <span onclick="doLogout()" style="cursor:pointer;font-size:18px;color:var(--text2)"><i class="fas fa-sign-out-alt"></i></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="MN">
+    <div id="TB">
+      <div class="tbl">
+        <button class="mbtn" onclick="togSB()"><i class="fas fa-bars"></i></button>
+        <div class="tt"><h2 id="pgt"></h2><p id="pgs"></p></div>
+      </div>
+      <div class="tbr">
+        <div class="srch">
+          <span style="color:var(--muted);font-size:14px"><i class="fas fa-search"></i></span>
+          <input id="gsr" oninput="handleSearchInput(this.value)" placeholder="">
+          <span class="clear-search" id="clearSearch" onclick="clearSearch()"><i class="fas fa-times"></i></span>
+        </div>
+        <button class="qadd" onclick="quickAdd()"><span><i class="fas fa-plus"></i></span><span class="ql" id="qadd-l"></span></button>
+        <div class="ltg">
+          <button class="lbtn on" id="lb-ar" onclick="setLang('ar')">ع</button>
+          <button class="lbtn" id="lb-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="CT">
+      <!-- DASHBOARD -->
+      <div class="pg on" id="pg-dashboard">
+        <div class="sg" id="dstats"></div>
+        <div id="dalerts"></div>
+        <div class="cw"><div class="ch"><h4 id="ch-t"></h4><span id="ch-tot" style="font-size:13px;font-weight:800;color:var(--accent)"></span></div><div class="ca" id="ch-bars"></div></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+          <div><div class="sh"><h3 id="d-rh"></h3></div><div class="tc"><div class="tsc"><table><thead><tr><th id="dth-n"></th><th id="dth-s"></th><th id="dth-st"></th><th id="dth-e"></th></tr></thead><tbody id="dtb-m"></tbody></table></div></div></div>
+          <div><div class="sh"><h3 id="d-ch"></h3></div><div class="tc"><div class="tsc"><table><thead><tr><th id="dth-c"></th><th id="dth-t"></th><th id="dth-tr"></th></tr></thead><tbody id="dtb-c"></tbody></table></div></div></div>
+        </div>
+      </div>
+
+      <!-- MEMBERS -->
+      <div class="pg" id="pg-members">
+        <div class="sh"><h3 id="mh"></h3><button class="btn bto bts" onclick="openM('member')"><i class="fas fa-plus"></i> <span id="btn-nm"></span></button></div>
+        <div class="ftabs" id="mftabs">
+          <button class="btn bto bts" onclick="fltM('all',this)" id="mf-all"></button>
+          <button class="btn btg bts" onclick="fltM('active',this)" id="mf-act"></button>
+          <button class="btn btg bts" onclick="fltM('expired',this)" id="mf-exp"></button>
+          <button class="btn btg bts" onclick="fltM('frozen',this)" id="mf-frz"></button>
+        </div>
+        <div class="tc"><div class="tsc"><table>
+          <thead><tr><th id="th-mm"></th><th id="th-mp"></th><th id="th-mpl"></th><th id="th-ms"></th><th id="th-me"></th><th id="th-mst"></th><th></th></tr></thead>
+          <tbody id="mb-tb"></tbody>
+        </table></div></div>
+      </div>
+
+      <!-- RENEWALS -->
+      <div class="pg" id="pg-renewals">
+        <div class="sh"><h3 id="rnh"></h3></div>
+        <div class="ftabs" id="rnftabs">
+          <button class="btn bto bts" onclick="fltRn('all',this)" id="rf-all"></button>
+          <button class="btn btg bts" onclick="fltRn('1',this)" id="rf-1"></button>
+          <button class="btn btg bts" onclick="fltRn('3',this)" id="rf-3"></button>
+          <button class="btn btg bts" onclick="fltRn('7',this)" id="rf-7"></button>
+          <button class="btn btg bts" onclick="fltRn('14',this)" id="rf-14"></button>
+          <button class="btn btg bts" onclick="fltRn('30',this)" id="rf-30"></button>
+        </div>
+        <div class="rng" id="rn-grid"></div>
+      </div>
+
+      <!-- SUBSCRIPTIONS -->
+      <div class="pg" id="pg-subscriptions">
+        <div class="sh"><h3 id="plh"></h3><button class="btn bto bts" onclick="openM('plan')"><i class="fas fa-plus"></i> <span id="btn-np"></span></button></div>
+        <div class="plg" id="pl-grid"></div>
+        <div class="sh"><h3 id="slh"></h3><button class="btn bto bts" onclick="openM('subscription')"><i class="fas fa-plus"></i> <span id="btn-ns"></span></button></div>
+        <div class="tc"><div class="tsc"><table>
+          <thead><tr><th id="th-sm"></th><th id="th-sp"></th><th id="th-ss"></th><th id="th-se"></th><th id="th-sd"></th><th id="th-spa"></th><th id="th-sre"></th><th id="th-sst"></th><th></th></tr></thead>
+          <tbody id="su-tb"></tbody>
+        </table></div></div>
+      </div>
+
+      <!-- CLASSES -->
+      <div class="pg" id="pg-classes">
+        <div class="sh"><h3 id="clh"></h3><button class="btn bto bts" onclick="openM('class')"><i class="fas fa-plus"></i> <span id="btn-nc"></span></button></div>
+        <div class="tc"><div class="tsc"><table>
+          <thead><tr><th id="th-cn"></th><th id="th-ctr"></th><th id="th-cd"></th><th id="th-ct"></th><th id="th-cdu"></th><th id="th-cc"></th><th id="th-cty"></th><th></th></tr></thead>
+          <tbody id="cl-tb"></tbody>
+        </table></div></div>
+      </div>
+
+      <!-- SCHEDULE -->
+      <div class="pg" id="pg-schedule">
+        <div class="sh"><h3 id="skh"></h3><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="bdg bb"><i class="fas fa-fist-raised"></i> <span id="sk-s"></span></span><span class="bdg bp"><i class="fas fa-pray"></i> <span id="sk-y"></span></span><span class="bdg bt"><i class="fas fa-heartbeat"></i> <span id="sk-c"></span></span><span class="bdg bo"><i class="fas fa-blender"></i> <span id="sk-m"></span></span></div></div>
+        <div class="schw" id="schw"></div>
+      </div>
+
+      <!-- STAFF -->
+      <div class="pg" id="pg-staff">
+        <div class="sh"><h3 id="sfh"></h3><button class="btn bto bts" onclick="openM('staff')"><i class="fas fa-plus"></i> <span id="btn-nst"></span></button></div>
+        <div class="tc"><div class="tsc"><table>
+          <thead><tr><th id="th-sfn"></th><th id="th-sfr"></th><th id="th-sfp"></th><th id="th-sfs"></th><th id="th-sfj"></th><th id="th-sfst"></th><th></th></tr></thead>
+          <tbody id="sf-tb"></tbody>
+        </table></div></div>
+      </div>
+
+      <!-- SHIFTS -->
+      <div class="pg" id="pg-shifts">
+        <div class="sh"><h3 id="shh"></h3><button class="btn bto bts" onclick="openM('shift')"><i class="fas fa-plus"></i> <span id="btn-nsh"></span></button></div>
+        <div class="shg" id="sh-grid"></div>
+      </div>
+
+      <!-- PAYMENTS -->
+      <div class="pg" id="pg-payments">
+        <div class="psg" id="py-sum"></div>
+        <div class="sh"><h3 id="pyh"></h3><button class="btn bto bts" onclick="openM('payment')"><i class="fas fa-plus"></i> <span id="btn-npy"></span></button></div>
+        <div class="tc"><div class="tsc"><table>
+          <thead><tr><th id="th-pm"></th><th id="th-pa"></th><th id="th-pme"></th><th id="th-pda"></th><th id="th-pde"></th><th id="th-pst"></th></tr></thead>
+          <tbody id="py-tb"></tbody>
+        </table></div></div>
+      </div>
+
+      <!-- REPORTS -->
+      <div class="pg" id="pg-reports">
+        <div class="sg" id="rp-stats"></div>
+        <div class="cw"><div class="ch"><h4 id="rch-t"></h4><span id="rch-tot" style="font-size:13px;font-weight:800;color:var(--accent)"></span></div><div class="ca" id="rch-bars"></div></div>
+        <div class="rpg">
+          <div class="rpc"><h4 id="rp-sd"></h4><div id="rp-sub"></div></div>
+          <div class="rpc"><h4 id="rp-cp"></h4><div id="rp-cls"></div></div>
+        </div>
+        <div class="rpc"><h4 id="rp-pm"></h4><div id="rp-pay" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px"></div></div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="pg" id="pg-settings">
+        <div class="setg">
+          <div class="setc"><h4><i class="fas fa-store"></i> <span id="s-id"></span></h4>
+            <div class="setr"><label class="fl" id="s-nl"></label><input class="fi" id="s-ni"></div>
+            <div class="setr"><label class="fl" id="s-il"></label><input class="fi" id="s-ii" style="font-size:22px;text-align:center;width:60px"></div>
+            <div class="setr"><label class="fl" id="s-sl"></label><input class="fi" id="s-si"></div>
+            <button class="btn bto" onclick="saveCFG_btn()" id="s-sv"></button>
+          </div>
+          <div class="setc"><h4><i class="fas fa-palette"></i> <span id="s-th"></span></h4>
+            <label class="fl" id="s-thl"></label>
+            <div class="thsw" id="thsw"></div>
+          </div>
+          <div class="setc"><h4><i class="fas fa-user-circle"></i> <span id="s-ac"></span></h4>
+            <div style="font-size:13px;color:var(--text2);margin-bottom:16px" id="s-lg"></div>
+            <button class="btn btr" onclick="doLogout()" id="s-lo"></button>
+          </div>
+          <div class="setc"><h4><i class="fas fa-globe"></i> <span id="s-la"></span></h4>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn bto bts" onclick="setLang('ar')"><i class="fas fa-flag"></i> عربي</button>
+              <button class="btn btg bts" onclick="setLang('en')"><i class="fas fa-flag-usa"></i> English</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="mov" id="mov" onclick="closeMov(event)"><div class="mb" id="mb"></div></div>
+<div class="mov" id="prof-ov" onclick="closePrOf(event)"><div class="mb" id="prof-mb" style="max-width:580px"></div></div>
+<div id="toast"></div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAnalytics}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,doc,addDoc,setDoc,deleteDoc,getDoc,onSnapshot,query,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const fbApp=initializeApp({apiKey:"AIzaSyAlbrFLcYXjh64lJnqoZFIOWt0FgqfQiSE",authDomain:"novagym-cc561.firebaseapp.com",projectId:"novagym-cc561",storageBucket:"novagym-cc561.firebasestorage.app",messagingSenderId:"1083818298943",appId:"1:1083818298943:web:6e205293751af836a6328a",measurementId:"G-8S253NS88X"});
+const analytics=getAnalytics(fbApp);
+const auth=getAuth(fbApp);
+const db=getFirestore(fbApp);
+
+/* ── STATE ── */
+const DB={members:[],plans:[],subscriptions:[],classes:[],staff:[],shifts:[],payments:[]};
+const CFG={gymName:'PowerGym',gymIcon:'🏋️',gymSub:'',theme:'orange'};
+let CU=null, unsubs=[], lang=localStorage.getItem('gl')||'ar';
+
+/* ── TRANSLATIONS (NO EMOJIS) ── */
+const THEMES_MAP={
+  orange:{a:'#ff6b00',b:'#e55c00'},
+  red:   {a:'#ef4444',b:'#dc2626'},
+  blue:  {a:'#3b82f6',b:'#2563eb'},
+  green: {a:'#22c55e',b:'#16a34a'},
+  purple:{a:'#8b5cf6',b:'#7c3aed'}
+};
+
+const L={
+  ar:{
+    load:'جاري التحميل...',
+    auth_sub:'نظام إدارة الجيم',
+    tab_li:'تسجيل الدخول',tab_rg:'إنشاء حساب',
+    lbl_n:'الاسم الكامل',lbl_e:'البريد الإلكتروني',lbl_p:'كلمة المرور',
+    btn_li:'دخول',btn_rg:'إنشاء حساب',
+    err_n:'أدخل الاسم',err_e:'بريد غير صحيح',err_p:'كلمة المرور ضعيفة',
+    err_cred:'بيانات الدخول غير صحيحة',err_used:'البريد مستخدم',err_404:'المستخدم غير موجود',
+    logo_sub:'نظام الإدارة',
+    nl_m:'الرئيسية',ni_d:'لوحة التحكم',
+    nl_mb:'الأعضاء',ni_mb:'الأعضاء',ni_rn:'تجديد الاشتراكات',ni_su:'الباقات',
+    nl_sc:'الجدول',ni_cl:'الحصص',ni_sk:'الجدول الأسبوعي',
+    nl_st:'الموظفون',ni_sf:'الموظفون',ni_sh:'الشيفتات',
+    nl_fi:'المالية',ni_py:'المدفوعات',ni_rp:'التقارير',
+    nl_sy:'النظام',ni_se:'الإعدادات',
+    qadd:'إضافة',srch_ph:'بحث...',
+    pg_dashboard:['لوحة التحكم','النظرة العامة'],
+    pg_members:['الأعضاء','إدارة الأعضاء'],
+    pg_renewals:['تجديد الاشتراكات','اشتراكات تنتهي قريباً'],
+    pg_subscriptions:['الاشتراكات','الباقات والسجل'],
+    pg_classes:['الحصص التدريبية','إدارة الحصص'],
+    pg_schedule:['الجدول الأسبوعي','توزيع الحصص'],
+    pg_staff:['الموظفون','إدارة الكادر'],
+    pg_shifts:['الشيفتات','جدول المناوبات'],
+    pg_payments:['المدفوعات','الإيرادات'],
+    pg_reports:['التقارير','الإحصائيات'],
+    pg_settings:['الإعدادات','تخصيص النظام'],
+    d_tot:'إجمالي الأعضاء',d_act:'أعضاء نشطون',d_rev:'إيرادات الشهر',
+    d_exp:'تنتهي قريباً',d_tcls:'حصص اليوم',d_stf:'الموظفون',
+    d_rh:'آخر الأعضاء',d_ch:'حصص اليوم',
+    ch_t:'إيرادات شهرية',
+    mh:'الأعضاء',btn_nm:'عضو جديد',
+    mf_all:'الكل',mf_act:'نشط',mf_exp:'منتهي',mf_frz:'مجمد',
+    rnh:'تجديد الاشتراكات',
+    rf_all:'الكل',rf_1:'اليوم',rf_3:'3 أيام',rf_7:'7 أيام',rf_14:'14 يوم',rf_30:'30 يوم',
+    renew_exp:'ينتهي في',renew_btn:'تجديد',
+    plh:'باقات الاشتراك',btn_np:'باقة جديدة',
+    slh:'سجل الاشتراكات',btn_ns:'اشتراك جديد',
+    clh:'الحصص التدريبية',btn_nc:'حصة جديدة',
+    skh:'الجدول الأسبوعي',
+    sk_s:'بدني',sk_y:'يوغا',sk_c:'كارديو',sk_m:'مختلط',
+    sfh:'الموظفون',btn_nst:'موظف جديد',
+    shh:'الشيفتات',btn_nsh:'شيفت جديد',
+    pyh:'سجل المدفوعات',btn_npy:'دفعة جديدة',
+    py_mo:'إيرادات الشهر',py_tot:'إجمالي الإيرادات',py_pnd:'معلقة',
+    rp_tot:'إجمالي الأعضاء',rp_rev:'الإيرادات الكلية',rp_act:'نشطون الآن',
+    rp_sd:'توزيع الاشتراكات',rp_cp:'الحصص الأشهر',rp_pm:'مدفوعات حسب الطريقة',
+    s_id:'هوية الجيم',s_nl:'اسم الجيم',s_il:'أيقونة',s_sl:'شعار',s_sv:'حفظ الإعدادات',
+    s_th:'المظهر',s_thl:'لون التمييز',
+    s_ac:'الحساب',s_la:'اللغة',s_lo:'تسجيل الخروج',
+    s_ac_h:'الأعضاء',
+    c:'جنيه',dl:'يوم',ml:'دق',pl:'شخص',
+    sa:'نشط',se:'منتهي',sf:'مجمد',sp:'معلق',
+    no_m:'لا يوجد أعضاء',no_t:'لا توجد حصص اليوم',no_s:'لا توجد اشتراكات',
+    no_c:'لا توجد حصص',no_sf:'لا يوجد موظفون',no_sh:'لا توجد شيفتات',
+    no_py:'لا توجد مدفوعات',no_as:'لا يوجد موظفون',no_rn:'لا توجد اشتراكات منتهية',
+    no_d:'لا توجد بيانات',
+    exp_msg_d:'انتهى اشتراك',exp_msg:'ينتهي خلال',exp_msg2:'يوم',
+    del_cf:'حذف هذا العنصر؟',
+    tok_ok:'تم الحفظ',tok_del:'تم الحذف',tok_er:'حدث خطأ',tok_cfg:'تم حفظ الإعدادات',
+    months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+    days:['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'],
+    jd:[6,0,1,2,3,4,5],
+    dur_opts:['شهر','شهرين','3 أشهر','4 أشهر','5 أشهر','6 أشهر','7 أشهر','8 أشهر','9 أشهر','10 أشهر','11 شهر','سنة','سنة ونص','سنتين'],
+    dur_vals:[30,60,90,120,150,180,210,240,270,300,330,365,547,730],
+    m_new_mb:'عضو جديد',m_nm:'الاسم',m_nm_ph:'اسم العضو',m_ph:'الهاتف',m_em:'البريد',
+    m_gn:'الجنس',m_gm:'ذكر',m_gf:'أنثى',m_jd:'تاريخ الانضمام',m_st:'الحالة',m_nt:'ملاحظات',m_nt_ph:'ملاحظات...',
+    m_sv:'حفظ',m_cn:'إلغاء',
+    m_sub_sec:'بيانات الاشتراك',m_sub_dur:'مدة الاشتراك',m_sub_tot:'الإجمالي',
+    m_sub_paid:'المدفوع',m_sub_rem:'الباقي',m_pay_mth:'طريقة الدفع',
+    m_start:'تاريخ البداية',m_end:'تاريخ النهاية',
+    m_new_pl:'باقة جديدة',m_pl_ar:'الاسم (عربي)',m_pl_en:'الاسم (English)',
+    m_pl_dur:'المدة (أيام)',m_pl_pr:'السعر',m_pl_col:'اللون',m_pl_ds:'الوصف',
+    m_new_su:'اشتراك جديد',m_mb:'العضو',m_pl:'الباقة',
+    m_paid:'المدفوع',m_total:'الإجمالي',m_rem:'الباقي',
+    m_new_cl:'حصة جديدة',m_cl_ar:'الاسم (عربي)',m_cl_en:'الاسم (English)',
+    m_tr:'المدرب',m_ti:'الوقت',m_du:'المدة (دقيقة)',m_ca:'السعة',m_ty:'النوع',m_dy:'الأيام',
+    m_new_sf:'موظف جديد',m_sf_n:'الاسم',m_sf_r:'الدور',m_sf_s:'الراتب',m_sf_h:'التعيين',
+    m_new_sh:'شيفت جديد',m_sh_ar:'الاسم (عربي)',m_sh_en:'الاسم (English)',
+    m_sh_p:'فترة العمل',m_sh_ph:'06:00 - 14:00',m_sh_as:'الموظفون',
+    m_new_py:'دفعة جديدة',m_py_am:'المبلغ',m_py_dt:'التاريخ',m_py_ds:'الوصف',m_py_ph:'اشتراك...',
+    col_o:'برتقالي',col_r:'أحمر',col_b:'أزرق',col_g:'أخضر',col_p:'بنفسجي',
+    r_tr:'مدرب لياقة',r_yo:'مدرب يوغا',r_ca:'مدرب كارديو',r_re:'استقبال',r_ma:'صيانة',r_mn:'مدير',
+    t_ca:'كارديو',t_st:'بدني',t_yo:'يوغا',t_mi:'مختلط',
+    p_ca:'كاش',p_cd:'كارت',p_wa:'محفظة',p_pa:'مدفوع',p_pn:'معلق',
+    ext_tr:'مدرب خارجي',
+    s_act_o:'نشط',s_frz_o:'مجمد',s_ina_o:'غير نشط',
+    pr_since:'عضو منذ',pr_paid:'إجمالي مدفوع',pr_cnt:'الاشتراكات',pr_cur:'الاشتراك الحالي',pr_hist:'سجل الاشتراكات',
+    pr_plan:'الباقة',pr_start:'البداية',pr_end:'النهاية',pr_ppaid:'مدفوع',pr_prem:'الباقي',
+    pr_renew:'تجديد +',
+    logged_as:'مسجل الدخول',
+  },
+  en:{
+    load:'Loading...',auth_sub:'Gym Management System',
+    tab_li:'Sign In',tab_rg:'Register',
+    lbl_n:'Full Name',lbl_e:'Email',lbl_p:'Password',
+    btn_li:'Sign In',btn_rg:'Register',
+    err_n:'Enter your name',err_e:'Invalid email',err_p:'Password too weak',
+    err_cred:'Invalid credentials',err_used:'Email already in use',err_404:'User not found',
+    logo_sub:'Management System',
+    nl_m:'MAIN',ni_d:'Dashboard',
+    nl_mb:'MEMBERS',ni_mb:'Members',ni_rn:'Renewals',ni_su:'Plans',
+    nl_sc:'SCHEDULE',ni_cl:'Classes',ni_sk:'Weekly Schedule',
+    nl_st:'STAFF',ni_sf:'Staff',ni_sh:'Shifts',
+    nl_fi:'FINANCE',ni_py:'Payments',ni_rp:'Reports',
+    nl_sy:'SYSTEM',ni_se:'Settings',
+    qadd:'Add',srch_ph:'Search...',
+    pg_dashboard:['Dashboard','Overview'],pg_members:['Members','Manage members'],
+    pg_renewals:['Renewals','Expiring subscriptions'],pg_subscriptions:['Subscriptions','Plans & log'],
+    pg_classes:['Classes','Manage classes'],pg_schedule:['Weekly Schedule','Class distribution'],
+    pg_staff:['Staff','HR management'],pg_shifts:['Shifts','Shift schedule'],
+    pg_payments:['Payments','Revenue tracking'],pg_reports:['Reports','Statistics'],
+    pg_settings:['Settings','Customize'],
+    d_tot:'Total Members',d_act:'Active Members',d_rev:'Monthly Revenue',
+    d_exp:'Expiring Soon',d_tcls:"Today's Classes",d_stf:'Staff',
+    d_rh:'Recent Members',d_ch:"Today's Classes",
+    ch_t:'Monthly Revenue',
+    mh:'Members',btn_nm:'New Member',
+    mf_all:'All',mf_act:'Active',mf_exp:'Expired',mf_frz:'Frozen',
+    rnh:'Subscription Renewals',
+    rf_all:'All',rf_1:'Today',rf_3:'3 Days',rf_7:'7 Days',rf_14:'14 Days',rf_30:'30 Days',
+    renew_exp:'Expires on',renew_btn:'Renew',
+    plh:'Subscription Plans',btn_np:'New Plan',
+    slh:'Subscriptions Log',btn_ns:'New Subscription',
+    clh:'Training Classes',btn_nc:'New Class',
+    skh:'Weekly Schedule',
+    sk_s:'Strength',sk_y:'Yoga',sk_c:'Cardio',sk_m:'Mixed',
+    sfh:'Staff & Trainers',btn_nst:'New Staff',
+    shh:'Shifts',btn_nsh:'New Shift',
+    pyh:'Payments Log',btn_npy:'New Payment',
+    py_mo:'Monthly Revenue',py_tot:'Total Revenue',py_pnd:'Pending',
+    rp_tot:'Total Members',rp_rev:'Total Revenue',rp_act:'Active Now',
+    rp_sd:'Subscription Distribution',rp_cp:'Popular Classes',rp_pm:'Payments by Method',
+    s_id:'Gym Identity',s_nl:'Gym Name',s_il:'Icon',s_sl:'Tagline',s_sv:'Save Settings',
+    s_th:'Appearance',s_thl:'Accent Color',
+    s_ac:'Account',s_la:'Language',s_lo:'Log Out',s_ac_h:'Account',
+    c:'EGP',dl:'days',ml:'min',pl:'persons',
+    sa:'Active',se:'Expired',sf:'Frozen',sp:'Pending',
+    no_m:'No members',no_t:'No classes today',no_s:'No subscriptions',
+    no_c:'No classes',no_sf:'No staff',no_sh:'No shifts',
+    no_py:'No payments',no_as:'No staff',no_rn:'No expiring subscriptions',no_d:'No data',
+    exp_msg_d:'Subscription expired:',exp_msg:'Expires in',exp_msg2:'days',
+    del_cf:'Delete this item?',
+    tok_ok:'Saved',tok_del:'Deleted',tok_er:'Error',tok_cfg:'Settings saved',
+    months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    days:['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],jd:[6,0,1,2,3,4,5],
+    dur_opts:['1 Month','2 Months','3 Months','4 Months','5 Months','6 Months','7 Months','8 Months','9 Months','10 Months','11 Months','1 Year','1.5 Years','2 Years'],
+    dur_vals:[30,60,90,120,150,180,210,240,270,300,330,365,547,730],
+    m_new_mb:'New Member',m_nm:'Full Name',m_nm_ph:"Member's name",m_ph:'Phone',m_em:'Email',
+    m_gn:'Gender',m_gm:'Male',m_gf:'Female',m_jd:'Join Date',m_st:'Status',m_nt:'Notes',m_nt_ph:'Notes...',
+    m_sv:'Save',m_cn:'Cancel',
+    m_sub_sec:'Subscription Info',m_sub_dur:'Duration',m_sub_tot:'Total',
+    m_sub_paid:'Paid',m_sub_rem:'Remaining',m_pay_mth:'Payment Method',
+    m_start:'Start Date',m_end:'End Date',
+    m_new_pl:'New Plan',m_pl_ar:'Name (Arabic)',m_pl_en:'Name (English)',
+    m_pl_dur:'Duration (days)',m_pl_pr:'Price',m_pl_col:'Color',m_pl_ds:'Description',
+    m_new_su:'New Subscription',m_mb:'Member',m_pl:'Plan',
+    m_paid:'Paid',m_total:'Total',m_rem:'Remaining',
+    m_new_cl:'New Class',m_cl_ar:'Name (Arabic)',m_cl_en:'Name (English)',
+    m_tr:'Trainer',m_ti:'Start Time',m_du:'Duration (min)',m_ca:'Capacity',m_ty:'Type',m_dy:'Days',
+    m_new_sf:'New Staff',m_sf_n:'Name',m_sf_r:'Role',m_sf_s:'Salary (EGP)',m_sf_h:'Hire Date',
+    m_new_sh:'New Shift',m_sh_ar:'Name (Arabic)',m_sh_en:'Name (English)',
+    m_sh_p:'Shift Period',m_sh_ph:'06:00 - 14:00',m_sh_as:'Assigned Staff',
+    m_new_py:'New Payment',m_py_am:'Amount (EGP)',m_py_dt:'Date',m_py_ds:'Description',m_py_ph:'Subscription...',
+    col_o:'Orange',col_r:'Red',col_b:'Blue',col_g:'Green',col_p:'Purple',
+    r_tr:'Fitness Trainer',r_yo:'Yoga Instructor',r_ca:'Cardio Trainer',r_re:'Receptionist',r_ma:'Maintenance',r_mn:'Manager',
+    t_ca:'Cardio',t_st:'Strength',t_yo:'Yoga',t_mi:'Mixed',
+    p_ca:'Cash',p_cd:'Card',p_wa:'Wallet',p_pa:'Paid',p_pn:'Pending',
+    ext_tr:'External Trainer',
+    s_act_o:'Active',s_frz_o:'Frozen',s_ina_o:'Inactive',
+    pr_since:'Member since',pr_paid:'Total Paid',pr_cnt:'Subscriptions',pr_cur:'Current Subscription',pr_hist:'Subscription History',
+    pr_plan:'Plan',pr_start:'Start',pr_end:'End',pr_ppaid:'Paid',pr_prem:'Remaining',pr_renew:'Renew +',
+    logged_as:'Logged in as',
+  }
+};
+const t=k=>L[lang][k]!==undefined?L[lang][k]:(L.ar[k]||k);
+
+/* ── APPLY THEME ── */
+function applyTheme(k){
+  const th=THEMES_MAP[k]||THEMES_MAP.orange;
+  const r=document.documentElement;
+  r.style.setProperty('--accent',th.a);
+  r.style.setProperty('--accent2',th.b);
+  r.setAttribute('data-theme',k);
+}
+
+/* ── FIRESTORE HELPERS ── */
+function col(n){return collection(db,'gyms',CU.uid,n);}
+async function fadd(n,d){return addDoc(col(n),{...d,ts:serverTimestamp()});}
+async function fdel(n,id){await deleteDoc(doc(db,'gyms',CU.uid,n,id));}
+async function fset(n,id,d){await setDoc(doc(db,'gyms',CU.uid,n,id),d,{merge:true});}
+function flisten(n,arr,cb){
+  const u=onSnapshot(query(col(n)),s=>{arr.length=0;s.forEach(d=>arr.push({id:d.id,...d.data()}));cb&&cb();});
+  unsubs.push(u);
+}
+async function loadCFG_fs(){const s=await getDoc(doc(db,'gyms',CU.uid,'meta','cfg'));if(s.exists())Object.assign(CFG,s.data());}
+async function saveCFG_fs(){await setDoc(doc(db,'gyms',CU.uid,'meta','cfg'),CFG,{merge:true});}
+
+/* ── AUTH (Login only) ── */
+window.doAuth=async function(){
+  const email=document.getElementById('ai-e').value.trim();
+  const pass=document.getElementById('ai-p').value;
+  const err=document.getElementById('aerr');
+  const btn=document.getElementById('asub-btn');
+  err.style.display='none';btn.disabled=true;
+  try{
+    await signInWithEmailAndPassword(auth,email,pass);
+  }catch(e){
+    const m={'auth/wrong-password':t('err_cred'),'auth/invalid-credential':t('err_cred'),'auth/user-not-found':t('err_404'),'auth/invalid-email':t('err_e')};
+    err.textContent=m[e.code]||e.message;err.style.display='block';
+  }finally{btn.disabled=false;}
+};
+window.doLogout=async function(){unsubs.forEach(u=>u());unsubs=[];await signOut(auth);document.getElementById('APP').classList.remove('show');document.getElementById('AS').classList.add('show');setLoad(false);};
+
+/* ── INIT ── */
+function setLoad(v){document.getElementById('LS').style.display=v?'flex':'none';}
+onAuthStateChanged(auth,async user=>{
+  if(user){
+    CU=user;setLoad(true);
+    await loadCFG_fs();
+    applyTheme(CFG.theme||'orange');
+    applyCFG();
+    setupListeners();
+    document.getElementById('AS').classList.remove('show');
+    document.getElementById('APP').classList.add('show');
+    setLoad(false);
+    applyLang();setTopbar('dashboard');renderPage('dashboard');
+    txt('unm',user.displayName||user.email.split('@')[0]);
+    txt('uml',user.email);
+    txt('uav',(user.displayName||user.email)[0].toUpperCase());
+  }else{
+    setLoad(false);
+    document.getElementById('AS').classList.add('show');
+    document.getElementById('APP').classList.remove('show');
+    applyAuthLang();
+  }
+});
+function setupListeners(){
+  const ref=()=>{const p=document.querySelector('.pg.on')?.id?.replace('pg-','');if(p)renderPage(p);updRnBdg();};
+  flisten('members',DB.members,ref);flisten('plans',DB.plans,ref);flisten('subscriptions',DB.subscriptions,ref);
+  flisten('classes',DB.classes,ref);flisten('staff',DB.staff,ref);flisten('shifts',DB.shifts,ref);flisten('payments',DB.payments,ref);
+}
+
+/* ── SEED DATA (unchanged) ── */
+async function seedData(uid){
+  const C=n=>collection(db,'gyms',uid,n);
+  const A=(n,d)=>addDoc(C(n),{...d,ts:serverTimestamp()});
+  const plans=[
+    {name_ar:'شهري',name_en:'Monthly',duration:30,price:350,color:'orange',desc_ar:'اشتراك شهري',desc_en:'Monthly'},
+    {name_ar:'ربع سنوي',name_en:'Quarterly',duration:90,price:900,color:'blue',desc_ar:'3 أشهر',desc_en:'3 months'},
+    {name_ar:'سنوي',name_en:'Annual',duration:365,price:2800,color:'green',desc_ar:'سنة كاملة',desc_en:'Annual'},
+  ];
+  const pR=[];for(const p of plans)pR.push(await A('plans',p));
+  const staff=[
+    {name:'أحمد النجار',role_ar:'مدرب لياقة',role_en:'Fitness Trainer',phone:'01001234567',salary:4500,joinDate:'2023-01-15',status:'active'},
+    {name:'ريم سالم',role_ar:'مدرب يوغا',role_en:'Yoga Instructor',phone:'01112345678',salary:3800,joinDate:'2023-03-01',status:'active'},
+    {name:'سلمى حسن',role_ar:'استقبال',role_en:'Receptionist',phone:'01512345678',salary:2500,joinDate:'2024-01-01',status:'active'},
+  ];
+  const sR=[];for(const s of staff)sR.push(await A('staff',s));
+  await A('classes',{name_ar:'كارديو صباحي',name_en:'Morning Cardio',trainer:'أحمد النجار',days_ar:['السبت','الاثنين','الأربعاء'],days_en:['Sat','Mon','Wed'],time:'07:00',duration:60,capacity:20,type_ar:'كارديو',type_en:'Cardio'});
+  await A('classes',{name_ar:'يوغا للمبتدئين',name_en:'Beginner Yoga',trainer:'ريم سالم',days_ar:['الأحد','الثلاثاء'],days_en:['Sun','Tue'],time:'09:00',duration:60,capacity:15,type_ar:'يوغا',type_en:'Yoga'});
+  await A('shifts',{name_ar:'الشيفت الصباحي',name_en:'Morning Shift',time:'06:00 - 14:00',staffIds:[sR[0].id,sR[2].id]});
+  const mnames=[['أحمد محمد','Ahmed Mohamed'],['فاطمة علي','Fatma Ali'],['محمود حسن','Mahmoud Hassan'],['سارة إبراهيم','Sara Ibrahim'],['عمر خالد','Omar Khaled']];
+  const statuses=['active','active','active','expired','active'];
+  for(let i=0;i<mnames.length;i++){
+    const[ar,en]=mnames[i];
+    const st=new Date();st.setDate(st.getDate()-Math.floor(Math.random()*50)+5);
+    const pid=pR[i%pR.length].id;const pl=plans[i%plans.length];
+    const dur=pl.duration;const ed=new Date(st);ed.setDate(ed.getDate()+dur);
+    const status=statuses[i];const amt=pl.price;const paid=Math.round(amt*(.75+Math.random()*.25));
+    const mR=await A('members',{name_ar:ar,name_en:en,phone:'01'+String(100000000+i*12345678).slice(0,9),email:`${en.replace(' ','')}@gym.com`.toLowerCase(),gender:i%3===0?'female':'male',joinDate:st.toISOString().split('T')[0],status,notes:''});
+    await A('subscriptions',{memberId:mR.id,planId:pid,startDate:st.toISOString().split('T')[0],endDate:ed.toISOString().split('T')[0],duration:dur,amount:amt,paidAmount:paid,remainAmount:Math.max(0,amt-paid),method_ar:'كاش',method_en:'Cash',status});
+    if(status!=='expired')await A('payments',{memberId:mR.id,amount:paid,method_ar:'كاش',method_en:'Cash',date:st.toISOString().split('T')[0],paid:true,desc_ar:'اشتراك '+pl.name_ar,desc_en:'Sub: '+pl.name_en});
+  }
+}
+
+/* ── HELPERS ── */
+function txt(id,v){const e=document.getElementById(id);if(e)e.innerHTML=v;}
+function toast(msg,tp='ok'){const c=document.getElementById('toast');const d=document.createElement('div');d.className='tos '+tp;d.innerHTML=msg;c.appendChild(d);setTimeout(()=>d.remove(),2500);}
+function today(){return new Date().toISOString().split('T')[0];}
+function daysLeft(d){return Math.ceil((new Date(d)-new Date())/86400000);}
+function mName(id){const m=DB.members.find(x=>x.id===id);return m?(lang==='ar'?m.name_ar:m.name_en):'—';}
+function pName(id){const p=DB.plans.find(x=>x.id===id);return p?(lang==='ar'?p.name_ar:p.name_en):'—';}
+function cNm(c){return lang==='ar'?c.name_ar:c.name_en;}
+function cTy(c){return lang==='ar'?c.type_ar:c.type_en;}
+function cDy(c){return (lang==='ar'?c.days_ar:c.days_en)||[];}
+function sRl(s){return lang==='ar'?s.role_ar:s.role_en;}
+function shNm(s){return lang==='ar'?s.name_ar:s.name_en;}
+function pMth(p){return lang==='ar'?p.method_ar:p.method_en;}
+function pDs(p){return lang==='ar'?p.desc_ar:p.desc_en;}
+function avCol(n){const c=['#ff6b00','#3b82f6','#8b5cf6','#22c55e','#ef4444','#ec4899'];return c[n.charCodeAt(0)%c.length];}
+function avEl(n){if(!n)return'';const c=avCol(n);return '<div class="av" style="background:'+c+'18;color:'+c+'">'+n[0]+'</div>';}
+function sBdg(s){const cl={active:'bg',expired:'br',frozen:'bb',pending:'by'};const lb={active:t('sa'),expired:t('se'),frozen:t('sf'),pending:t('sp')};return '<span class="bdg '+(cl[s]||'by')+'">'+(lb[s]||s)+'</span>';}
+function tcBdg(tp){const m={كارديو:'bt',Cardio:'bt',يوغا:'bp',Yoga:'bp',بدني:'bb',Strength:'bb',مختلط:'bo',Mixed:'bo'};return m[tp]||'bb';}
+function tcCol(tp){const m={كارديو:'rgba(20,184,166,.15)',Cardio:'rgba(20,184,166,.15)',يوغا:'rgba(139,92,246,.15)',Yoga:'rgba(139,92,246,.15)',بدني:'rgba(59,130,246,.15)',Strength:'rgba(59,130,246,.15)',مختلط:'rgba(255,107,0,.15)',Mixed:'rgba(255,107,0,.15)'};return m[tp]||'rgba(59,130,246,.15)';}
+function plCol(c){const m={orange:'var(--accent)',red:'var(--red)',blue:'var(--blue)',green:'var(--green)',purple:'var(--purple)',teal:'var(--teal)'};return m[c]||'var(--accent)';}
+function todayCls(){const ji=new Date().getDay();const di=t('jd')[ji];const day=t('days')[di];return DB.classes.filter(c=>cDy(c).includes(day));}
+function updRnBdg(){const n=DB.subscriptions.filter(s=>s.status==='active'&&daysLeft(s.endDate)<=7).length;const b=document.getElementById('rnbdg');b.textContent=n;b.style.display=n?'inline':'none';}
+
+/* ── SEARCH with clear ── */
+window.handleSearchInput=function(v){
+  const clearBtn=document.getElementById('clearSearch');
+  clearBtn.classList.toggle('show', v.length>0);
+  if(!v.trim()){renderMembers();return;}
+  const r=DB.members.filter(m=>m.name_ar?.includes(v)||m.name_en?.toLowerCase().includes(v.toLowerCase())||m.phone?.includes(v));
+  go('members',document.querySelectorAll('.ni')[1]);renderMembers(r);
+};
+window.clearSearch=function(){
+  const inp=document.getElementById('gsr');
+  inp.value='';
+  document.getElementById('clearSearch').classList.remove('show');
+  renderMembers();
+};
+
+/* ── REVENUE CHART ── */
+function buildChart(barEl,totEl){
+  const el=document.getElementById(barEl);if(!el)return;
+  const months=t('months');const now=new Date();
+  const data=[];
+  for(let i=5;i>=0;i--){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    const mo=d.getMonth(),yr=d.getFullYear();
+    const v=DB.payments.filter(p=>p.paid&&new Date(p.date).getMonth()===mo&&new Date(p.date).getFullYear()===yr).reduce((a,p)=>a+p.amount,0);
+    data.push({l:months[mo],v});
+  }
+  const mx=Math.max(...data.map(d=>d.v),1);
+  const tot=data.reduce((a,d)=>a+d.v,0);
+  if(totEl)txt(totEl,tot.toLocaleString()+' '+t('c'));
+  el.innerHTML='';
+  data.forEach(d=>{
+    const pct=Math.round((d.v/mx)*100)||2;
+    const wrap=document.createElement('div');wrap.className='cbw';
+    const bar=document.createElement('div');bar.className='cb';
+    bar.style.height=pct+'%';bar.style.background='linear-gradient(135deg,var(--accent),var(--accent2))';bar.style.opacity=(0.4+pct/150).toFixed(2);
+    bar.title=d.l+': '+d.v.toLocaleString()+' '+t('c');
+    const lbl=document.createElement('span');lbl.className='cbl';lbl.textContent=d.l;
+    wrap.appendChild(bar);wrap.appendChild(lbl);el.appendChild(wrap);
+  });
+}
+
+/* ── NAVIGATION ── */
+window.go=function(name,btn){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+name).classList.add('on');
+  if(btn)btn.classList.add('on');
+  setTopbar(name);renderPage(name);closeSB();
+};
+function setTopbar(name){const pg=t('pg_'+name);if(pg){txt('pgt',pg[0]);txt('pgs',pg[1]);}}
+function renderPage(name){
+  const m={dashboard:renderDash,members:renderMembers,renewals:renderRenewals,subscriptions:renderSubs,classes:renderCls,schedule:renderSched,staff:renderStaff,shifts:renderShifts,payments:renderPay,reports:renderRep,settings:renderSettings};
+  if(m[name])m[name]();
+}
+
+/* ── DASHBOARD ── */
+function renderDash(){
+  const act=DB.members.filter(m=>m.status==='active').length;
+  const now=new Date();const mo=now.getMonth(),yr=now.getFullYear();
+  const rev=DB.payments.filter(p=>p.paid&&new Date(p.date).getMonth()===mo&&new Date(p.date).getFullYear()===yr).reduce((a,p)=>a+p.amount,0);
+  const tc=todayCls();
+  const exp=DB.subscriptions.filter(s=>s.status==='active'&&daysLeft(s.endDate)<=7&&daysLeft(s.endDate)>=0);
+  document.getElementById('dstats').innerHTML=
+    '<div class="sc o"><div class="sc-ico"><i class="fas fa-users"></i></div><div class="sc-v">'+DB.members.length+'</div><div class="sc-l">'+t('d_tot')+'</div><div class="sc-s up"><i class="fas fa-user-check"></i> '+act+' '+t('sa')+'</div></div>'+
+    '<div class="sc g"><div class="sc-ico"><i class="fas fa-coins"></i></div><div class="sc-v">'+rev.toLocaleString()+'</div><div class="sc-l">'+t('d_rev')+' ('+t('c')+')</div><div class="sc-s"><i class="fas fa-calendar"></i> '+t('months')[mo]+'</div></div>'+
+    '<div class="sc b"><div class="sc-ico"><i class="fas fa-dumbbell"></i></div><div class="sc-v">'+tc.length+'</div><div class="sc-l">'+t('d_tcls')+'</div></div>'+
+    '<div class="sc r"><div class="sc-ico"><i class="fas fa-clock"></i></div><div class="sc-v">'+exp.length+'</div><div class="sc-l">'+t('d_exp')+'</div><div class="sc-s dn">'+(exp.length>0?'<i class="fas fa-exclamation-triangle"></i>':'')+'</div></div>'+
+    '<div class="sc p"><div class="sc-ico"><i class="fas fa-user-tie"></i></div><div class="sc-v">'+DB.staff.length+'</div><div class="sc-l">'+t('d_stf')+'</div></div>'+
+    '<div class="sc tl"><div class="sc-ico"><i class="fas fa-ticket-alt"></i></div><div class="sc-v">'+DB.subscriptions.filter(s=>s.status==='active').length+'</div><div class="sc-l">'+t('sa')+'</div></div>';
+
+  const al=document.getElementById('dalerts');al.innerHTML='';
+  exp.slice(0,4).forEach(s=>{
+    const d=daysLeft(s.endDate);
+    const cls=d<=2?'alrt-r':d<=5?'alrt-y':'alrt-o';
+    const ico=d<=2?'<i class="fas fa-exclamation-circle"></i>':d<=5?'<i class="fas fa-exclamation-triangle"></i>':'<i class="fas fa-clock"></i>';
+    al.innerHTML+='<div class="alrt '+cls+'">'+ico+' '+mName(s.memberId)+' — '+(d<=0?t('exp_msg_d'):t('exp_msg')+' '+d+' '+t('exp_msg2'))+'</div>';
+  });
+
+  txt('d-rh',t('d_rh'));txt('d-ch',t('d_ch'));
+  txt('dth-n',lang==='ar'?'الاسم':'Name');
+  ['dth-n','dth-s','dth-st','dth-e'].forEach((id,i)=>txt(id,[lang==='ar'?'الاسم':'Name',lang==='ar'?'الباقة':'Plan',lang==='ar'?'الحالة':'Status',lang==='ar'?'ينتهي':'Expires'][i]));
+  ['dth-c','dth-t','dth-tr'].forEach((id,i)=>txt(id,[lang==='ar'?'الحصة':'Class',lang==='ar'?'الوقت':'Time',lang==='ar'?'المدرب':'Trainer'][i]));
+
+  const rtb=document.getElementById('dtb-m');rtb.innerHTML='';
+  DB.members.slice(-6).reverse().forEach(m=>{
+    const nm=lang==='ar'?m.name_ar:m.name_en;
+    const s=DB.subscriptions.find(x=>x.memberId===m.id);
+    const d=s?daysLeft(s.endDate):null;
+    const eStyle=d!==null&&d<=7?'style="color:var(--red);font-weight:800"':'';
+    rtb.innerHTML+='<tr onclick="openProf(\''+m.id+'\')" style="cursor:pointer"><td><div class="mrow">'+avEl(nm)+'<div class="mn">'+nm+'</div></div></td><td>'+(s?pName(s.planId):'—')+'</td><td>'+sBdg(m.status)+'</td><td><span '+eStyle+'>'+(s?s.endDate:'—')+'</span></td></tr>';
+  });
+
+  const ctb=document.getElementById('dtb-c');ctb.innerHTML='';
+  if(!tc.length)ctb.innerHTML='<tr><td colspan="3"><div class="empty"><div class="ei"><i class="far fa-calendar-times"></i></div><p>'+t('no_t')+'</p></div></td></tr>';
+  tc.forEach(c=>{ctb.innerHTML+='<tr><td><span class="bdg '+tcBdg(cTy(c))+'">'+cNm(c)+'</span></td><td>'+c.time+'</td><td>'+c.trainer+'</td></tr>';});
+
+  txt('ch-t',t('ch_t'));
+  buildChart('ch-bars','ch-tot');
+}
+
+/* ── MEMBERS ── */
+let mFlt='all';
+window.fltM=function(f,btn){mFlt=f;document.querySelectorAll('#mftabs button').forEach(b=>{b.className='btn btg bts';});btn.className='btn bto bts';renderMembers();};
+function renderMembers(list){
+  txt('mh',t('mh')+' ('+(list?list.length:DB.members.filter(m=>mFlt==='all'||m.status===mFlt).length)+')');
+  txt('btn-nm',t('btn_nm'));txt('mf-all',t('mf_all'));txt('mf-act',t('mf_act'));txt('mf-exp',t('mf_exp'));txt('mf-frz',t('mf_frz'));
+  ['th-mm','th-mp','th-mpl','th-ms','th-me','th-mst'].forEach((id,i)=>txt(id,[lang==='ar'?'العضو':'Member',lang==='ar'?'الهاتف':'Phone',lang==='ar'?'الباقة':'Plan',lang==='ar'?'البداية':'Start',lang==='ar'?'النهاية':'End',lang==='ar'?'الحالة':'Status'][i]));
+  const ms=list||DB.members.filter(m=>mFlt==='all'||m.status===mFlt);
+  const tb=document.getElementById('mb-tb');tb.innerHTML='';
+  if(!ms.length){tb.innerHTML='<tr><td colspan="7"><div class="empty"><div class="ei"><i class="fas fa-user-slash"></i></div><p>'+t('no_m')+'</p></div></td></tr>';return;}
+  ms.forEach(m=>{
+    const nm=lang==='ar'?m.name_ar:m.name_en;
+    const s=DB.subscriptions.find(x=>x.memberId===m.id);
+    const d=s?daysLeft(s.endDate):null;
+    let eH=s?s.endDate:'—';
+    if(d!==null&&d<=3&&d>=0)eH='<span style="color:var(--red);font-weight:800">'+s.endDate+' <i class="fas fa-exclamation-circle"></i></span>';
+    else if(d!==null&&d<=7&&d>=0)eH='<span style="color:var(--yellow);font-weight:800">'+s.endDate+' <i class="fas fa-exclamation-triangle"></i></span>';
+    else if(d!==null&&d<0)eH='<span style="color:var(--red)">'+s.endDate+' <i class="fas fa-times-circle"></i></span>';
+    tb.innerHTML+='<tr onclick="openProf(\''+m.id+'\')" style="cursor:pointer">'+
+      '<td><div class="mrow">'+avEl(nm)+'<div><div class="mn">'+nm+'</div><div class="mp">'+m.phone+'</div></div></div></td>'+
+      '<td>'+m.phone+'</td><td>'+(s?pName(s.planId):'—')+'</td><td>'+(s?s.startDate:'—')+'</td><td>'+eH+'</td><td>'+sBdg(m.status)+'</td>'+
+      '<td onclick="event.stopPropagation()"><div style="display:flex;gap:5px">'+
+      '<button class="btn btg bts" onclick="editMb(\''+m.id+'\')"><i class="fas fa-edit"></i></button>'+
+      '<button class="btn btr bts" onclick="delItem(\'members\',\''+m.id+'\')"><i class="fas fa-trash"></i></button></div></td></tr>';
+  });
+}
+
+/* ── PROFILE (unchanged) ── */
+window.openProf=function(id){
+  const m=DB.members.find(x=>x.id===id);if(!m)return;
+  const nm=lang==='ar'?m.name_ar:m.name_en;
+  const subs=DB.subscriptions.filter(s=>s.memberId===id);
+  const lat=subs.length?subs[subs.length-1]:null;
+  const totPaid=DB.payments.filter(p=>p.memberId===id&&p.paid).reduce((a,p)=>a+p.amount,0);
+  const d=lat?daysLeft(lat.endDate):null;
+  let dH='';
+  if(d!==null){
+    if(d<0)dH='<span class="bdg br"><i class="fas fa-times"></i> '+t('se')+'</span>';
+    else if(d<=3)dH='<span class="bdg br"><i class="fas fa-exclamation-circle"></i> '+d+' '+t('dl')+'</span>';
+    else if(d<=7)dH='<span class="bdg by"><i class="fas fa-exclamation-triangle"></i> '+d+' '+t('dl')+'</span>';
+    else dH='<span class="bdg bg"><i class="fas fa-check-circle"></i> '+d+' '+t('dl')+'</span>';
+  }
+  let curSub='';
+  if(lat){
+    curSub='<div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px">'+
+      '<div style="font-size:11px;font-weight:800;color:var(--text2);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px"><i class="fas fa-id-card"></i> '+t('pr_cur')+'</div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px">'+
+      '<div><span style="color:var(--text2)">'+t('pr_plan')+': </span><strong>'+pName(lat.planId)+'</strong></div>'+
+      '<div><span style="color:var(--text2)">'+t('pr_start')+': </span><strong>'+lat.startDate+'</strong></div>'+
+      '<div><span style="color:var(--text2)">'+t('pr_end')+': </span><strong>'+lat.endDate+'</strong></div>'+
+      '<div>'+dH+'</div>'+
+      '<div><span style="color:var(--text2)">'+t('pr_ppaid')+': </span><strong style="color:var(--green)">'+(lat.paidAmount||0).toLocaleString()+' '+t('c')+'</strong></div>'+
+      '<div><span style="color:var(--text2)">'+t('pr_prem')+': </span><strong style="color:'+((lat.remainAmount||0)>0?'var(--red)':'var(--green)')+'">'+((lat.remainAmount||0)).toLocaleString()+' '+t('c')+'</strong></div>'+
+      '</div></div>';
+  }
+  let histHTML='';
+  if(subs.length){
+    [...subs].reverse().forEach(s=>{
+      histHTML+='<div class="shi">'+
+        '<div><div style="font-weight:700">'+pName(s.planId)+'</div><div style="color:var(--text2);font-size:10px;margin-top:2px">'+s.startDate+' → '+s.endDate+'</div></div>'+
+        '<div style="text-align:right"><div style="font-weight:800;color:var(--accent)">'+(s.paidAmount||s.amount||0).toLocaleString()+' '+t('c')+'</div>'+sBdg(s.status)+'</div></div>';
+    });
+  }else{histHTML='<div style="color:var(--text2);font-size:13px">—</div>';}
+  document.getElementById('prof-mb').innerHTML=
+    '<div class="prh"><div class="prav">'+nm[0]+'</div><div><div class="prnm">'+nm+'</div><div class="prmt">'+m.phone+' • '+(m.email||'')+'</div><div class="prmt" style="margin-top:4px"><i class="fas fa-calendar-check"></i> '+t('pr_since')+': '+m.joinDate+'</div></div></div>'+
+    '<div class="prsg">'+
+    '<div class="prs"><div class="prsv">'+totPaid.toLocaleString()+'</div><div class="prsl"><i class="fas fa-wallet"></i> '+t('pr_paid')+' ('+t('c')+')</div></div>'+
+    '<div class="prs"><div class="prsv">'+subs.length+'</div><div class="prsl"><i class="fas fa-tags"></i> '+t('pr_cnt')+'</div></div>'+
+    '<div class="prs"><div class="prsv">'+(lat?lat.duration||'—':'—')+'</div><div class="prsl"><i class="fas fa-hourglass-half"></i> '+t('dl')+'</div></div>'+
+    '</div>'+curSub+
+    '<div><h4 style="font-size:14px;font-weight:800;margin-bottom:12px"><i class="fas fa-history"></i> '+t('pr_hist')+'</h4>'+histHTML+'</div>'+
+    '<div class="mft" style="margin-top:18px">'+
+    '<button class="btn bto bts" onclick="closePrOf()"><i class="fas fa-times"></i> '+t('m_cn')+'</button>'+
+    '<button class="btn btg bts" onclick="closePrOf();openM(\'subscription\')" ><i class="fas fa-sync-alt"></i> '+t('pr_renew')+'</button>'+
+    '</div>';
+  document.getElementById('prof-ov').classList.add('open');
+};
+window.closePrOf=function(e){if(!e||e.target===document.getElementById('prof-ov'))document.getElementById('prof-ov').classList.remove('open');};
+
+/* ── RENEWALS ── */
+let rnFlt='all';
+window.fltRn=function(f,btn){rnFlt=f;document.querySelectorAll('#rnftabs button').forEach(b=>b.className='btn btg bts');btn.className='btn bto bts';renderRenewals();};
+function renderRenewals(){
+  txt('rnh',t('rnh'));
+  ['rf-all','rf-1','rf-3','rf-7','rf-14','rf-30'].forEach(id=>txt(id,t(id.replace('-','_'))));
+  const grid=document.getElementById('rn-grid');grid.innerHTML='';
+  let subs=DB.subscriptions.filter(s=>{
+    const d=daysLeft(s.endDate);
+    if(rnFlt==='all')return s.status==='active'&&d<=30;
+    return s.status==='active'&&d<=parseInt(rnFlt);
+  }).sort((a,b)=>daysLeft(a.endDate)-daysLeft(b.endDate));
+  if(!subs.length){grid.innerHTML='<div class="empty"><div class="ei"><i class="far fa-smile-wink"></i></div><p>'+t('no_rn')+'</p></div>';return;}
+  subs.forEach(s=>{
+    const d=daysLeft(s.endDate);
+    const dc=d<=2?'rd-r':d<=7?'rd-y':'rd-o';
+    const ico=d<=2?'<i class="fas fa-exclamation-circle"></i>':d<=7?'<i class="fas fa-exclamation-triangle"></i>':'<i class="fas fa-clock"></i>';
+    grid.innerHTML+='<div class="rnc" onclick="openProf(\''+s.memberId+'\')">'+
+      '<div class="rdb '+dc+'"><div class="rdn">'+(d<=0?'<i class="fas fa-times"></i>':d)+'</div><div class="rdl">'+(d<=0?t('se'):t('dl'))+'</div></div>'+
+      '<div class="rni"><div class="rnn">'+mName(s.memberId)+'</div><div class="rns">'+pName(s.planId)+' '+ico+'</div><div class="rne">'+t('renew_exp')+': '+s.endDate+'</div></div>'+
+      '<div onclick="event.stopPropagation()"><button class="btn bto bts" onclick="openM(\'subscription\')"><i class="fas fa-sync-alt"></i> '+t('renew_btn')+'</button></div>'+
+      '</div>';
+  });
+}
+
+/* ── SUBSCRIPTIONS ── */
+function renderSubs(){
+  txt('plh',t('plh'));txt('btn-np',t('btn_np'));txt('slh',t('slh'));txt('btn-ns',t('btn_ns'));
+  const pg=document.getElementById('pl-grid');pg.innerHTML='';
+  DB.plans.forEach(p=>{
+    const nm=lang==='ar'?p.name_ar:p.name_en;const ds=lang==='ar'?p.desc_ar:p.desc_en;
+    const col=plCol(p.color);
+    pg.innerHTML+='<div class="plc" style="border-color:'+col+'30">'+
+      '<button class="btn btr bts pldel" onclick="delItem(\'plans\',\''+p.id+'\')"><i class="fas fa-times"></i></button>'+
+      '<div class="pln" style="color:'+col+'">'+nm+'</div>'+
+      '<div class="pld">'+ds+'</div>'+
+      '<div class="plp" style="color:'+col+'">'+p.price.toLocaleString()+' <span style="font-size:12px;color:var(--text2)">'+t('c')+'</span></div>'+
+      '<div class="pldr"><i class="far fa-calendar-alt"></i> '+p.duration+' '+t('dl')+'</div></div>';
+  });
+  ['th-sm','th-sp','th-ss','th-se','th-sd','th-spa','th-sre','th-sst'].forEach((id,i)=>txt(id,[lang==='ar'?'العضو':'Member',lang==='ar'?'الباقة':'Plan',lang==='ar'?'البداية':'Start',lang==='ar'?'النهاية':'End',lang==='ar'?'المدة':'Duration',lang==='ar'?'مدفوع':'Paid',lang==='ar'?'الباقي':'Remaining',lang==='ar'?'الحالة':'Status'][i]));
+  const tb=document.getElementById('su-tb');tb.innerHTML='';
+  if(!DB.subscriptions.length){tb.innerHTML='<tr><td colspan="9"><div class="empty"><div class="ei"><i class="fas fa-ticket-alt"></i></div><p>'+t('no_s')+'</p></div></td></tr>';return;}
+  [...DB.subscriptions].reverse().forEach(s=>{
+    const rem=s.remainAmount!==undefined?s.remainAmount:0;
+    tb.innerHTML+='<tr onclick="openProf(\''+s.memberId+'\')" style="cursor:pointer">'+
+      '<td><div class="mrow">'+avEl(mName(s.memberId))+'<span>'+mName(s.memberId)+'</span></div></td>'+
+      '<td>'+pName(s.planId)+'</td><td>'+s.startDate+'</td><td>'+s.endDate+'</td>'+
+      '<td style="color:var(--text2)">'+(s.duration||'—')+' '+t('dl')+'</td>'+
+      '<td style="color:var(--green);font-weight:800">'+(s.paidAmount||s.amount||0).toLocaleString()+'</td>'+
+      '<td style="color:'+(rem>0?'var(--red)':'var(--green)')+';font-weight:800">'+rem.toLocaleString()+'</td>'+
+      '<td>'+sBdg(s.status)+'</td>'+
+      '<td onclick="event.stopPropagation()"><button class="btn btr bts" onclick="delItem(\'subscriptions\',\''+s.id+'\')"><i class="fas fa-trash"></i></button></td></tr>';
+  });
+}
+
+/* ── CLASSES ── */
+function renderCls(){
+  txt('clh',t('clh'));txt('btn-nc',t('btn_nc'));
+  ['th-cn','th-ctr','th-cd','th-ct','th-cdu','th-cc','th-cty'].forEach((id,i)=>txt(id,[lang==='ar'?'الحصة':'Class',lang==='ar'?'المدرب':'Trainer',lang==='ar'?'الأيام':'Days',lang==='ar'?'الوقت':'Time',lang==='ar'?'المدة':'Duration',lang==='ar'?'السعة':'Capacity',lang==='ar'?'النوع':'Type'][i]));
+  const tb=document.getElementById('cl-tb');tb.innerHTML='';
+  if(!DB.classes.length){tb.innerHTML='<tr><td colspan="8"><div class="empty"><div class="ei"><i class="fas fa-dumbbell"></i></div><p>'+t('no_c')+'</p></div></td></tr>';return;}
+  DB.classes.forEach(c=>{
+    tb.innerHTML+='<tr><td><strong>'+cNm(c)+'</strong></td><td>'+c.trainer+'</td><td style="font-size:11px;color:var(--text2)">'+cDy(c).join(' · ')+'</td><td>'+c.time+'</td><td>'+c.duration+' '+t('ml')+'</td><td>'+c.capacity+'</td><td><span class="bdg '+tcBdg(cTy(c))+'">'+cTy(c)+'</span></td><td><button class="btn btr bts" onclick="delItem(\'classes\',\''+c.id+'\')"><i class="fas fa-trash"></i></button></td></tr>';
+  });
+}
+
+/* ── SCHEDULE ── */
+function renderSched(){
+  txt('skh',t('skh'));txt('sk-s',t('sk_s'));txt('sk-y',t('sk_y'));txt('sk-c',t('sk_c'));txt('sk-m',t('sk_m'));
+  const days=t('days');
+  const times=['07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00'];
+  let html='<div class="schg"><div class="schh">'+(lang==='ar'?'الوقت':'Time')+'</div>';
+  days.forEach(d=>{html+='<div class="schh">'+d+'</div>';});
+  times.forEach(tm=>{
+    html+='<div class="scht">'+tm+'</div>';
+    days.forEach(d=>{
+      html+='<div class="schc">';
+      DB.classes.filter(c=>cDy(c).includes(d)&&c.time===tm).forEach(c=>{html+='<div class="scci" style="background:'+tcCol(cTy(c))+'">'+cNm(c)+'<br><span style="font-weight:400;opacity:.7;font-size:9px">'+c.trainer+'</span></div>';});
+      html+='</div>';
+    });
+  });
+  document.getElementById('schw').innerHTML=html+'</div>';
+}
+
+/* ── STAFF ── */
+function renderStaff(){
+  txt('sfh',t('sfh'));txt('btn-nst',t('btn_nst'));
+  ['th-sfn','th-sfr','th-sfp','th-sfs','th-sfj','th-sfst'].forEach((id,i)=>txt(id,[lang==='ar'?'الاسم':'Name',lang==='ar'?'الدور':'Role',lang==='ar'?'الهاتف':'Phone',lang==='ar'?'الراتب':'Salary',lang==='ar'?'التعيين':'Hire Date',lang==='ar'?'الحالة':'Status'][i]));
+  const tb=document.getElementById('sf-tb');tb.innerHTML='';
+  if(!DB.staff.length){tb.innerHTML='<tr><td colspan="7"><div class="empty"><div class="ei"><i class="fas fa-user-tie"></i></div><p>'+t('no_sf')+'</p></div></td></tr>';return;}
+  DB.staff.forEach(s=>{
+    tb.innerHTML+='<tr>'+
+      '<td><div class="mrow">'+avEl(s.name)+'<strong>'+s.name+'</strong></div></td>'+
+      '<td><span class="bdg bp">'+sRl(s)+'</span></td>'+
+      '<td>'+s.phone+'</td><td>'+Number(s.salary).toLocaleString()+' '+t('c')+'</td><td>'+s.joinDate+'</td><td>'+sBdg(s.status)+'</td>'+
+      '<td><div style="display:flex;gap:5px">'+
+      '<button class="btn btg bts" onclick="editSf(\''+s.id+'\')"><i class="fas fa-edit"></i></button>'+
+      '<button class="btn btr bts" onclick="delItem(\'staff\',\''+s.id+'\')"><i class="fas fa-trash"></i></button></div></td></tr>';
+  });
+}
+
+/* ── SHIFTS ── */
+function renderShifts(){
+  txt('shh',t('shh'));txt('btn-nsh',t('btn_nsh'));
+  const g=document.getElementById('sh-grid');g.innerHTML='';
+  if(!DB.shifts.length){g.innerHTML='<div class="empty"><div class="ei"><i class="fas fa-clock"></i></div><p>'+t('no_sh')+'</p></div>';return;}
+  DB.shifts.forEach(sh=>{
+    const staff=DB.staff.filter(s=>sh.staffIds&&sh.staffIds.includes(s.id));
+    let sshtml='';
+    if(staff.length)staff.forEach(s=>{sshtml+='<div class="ssi">'+avEl(s.name)+'<div><div class="ssn">'+s.name+'</div><div class="ssr">'+sRl(s)+'</div></div></div>';});
+    else sshtml='<div style="color:var(--text2);font-size:12px">'+t('no_as')+'</div>';
+    g.innerHTML+='<div class="shc"><div class="shh"><div class="shtl">'+shNm(sh)+'</div><button class="btn btr bts" onclick="delItem(\'shifts\',\''+sh.id+'\')"><i class="fas fa-trash"></i></button></div><div class="shti"><i class="fas fa-hourglass-start"></i> '+sh.time+'</div><div>'+sshtml+'</div></div>';
+  });
+}
+
+/* ── PAYMENTS ── */
+function renderPay(){
+  txt('pyh',t('pyh'));txt('btn-npy',t('btn_npy'));
+  ['th-pm','th-pa','th-pme','th-pda','th-pde','th-pst'].forEach((id,i)=>txt(id,[lang==='ar'?'العضو':'Member',lang==='ar'?'المبلغ':'Amount',lang==='ar'?'الطريقة':'Method',lang==='ar'?'التاريخ':'Date',lang==='ar'?'الوصف':'Description',lang==='ar'?'الحالة':'Status'][i]));
+  const paid=DB.payments.filter(p=>p.paid).reduce((a,p)=>a+p.amount,0);
+  const pend=DB.payments.filter(p=>!p.paid).reduce((a,p)=>a+p.amount,0);
+  const now=new Date();
+  const mo=DB.payments.filter(p=>p.paid&&new Date(p.date).getMonth()===now.getMonth()&&new Date(p.date).getFullYear()===now.getFullYear()).reduce((a,p)=>a+p.amount,0);
+  document.getElementById('py-sum').innerHTML=
+    '<div class="psc"><div class="psv">'+mo.toLocaleString()+'</div><div class="psl"><i class="fas fa-chart-line"></i> '+t('py_mo')+'</div></div>'+
+    '<div class="psc"><div class="psv">'+paid.toLocaleString()+'</div><div class="psl"><i class="fas fa-coins"></i> '+t('py_tot')+'</div></div>'+
+    '<div class="psc"><div class="psv" style="color:var(--red)">'+pend.toLocaleString()+'</div><div class="psl"><i class="fas fa-hourglass-half"></i> '+t('py_pnd')+'</div></div>';
+  const tb=document.getElementById('py-tb');tb.innerHTML='';
+  if(!DB.payments.length){tb.innerHTML='<tr><td colspan="6"><div class="empty"><div class="ei"><i class="fas fa-money-bill-wave"></i></div><p>'+t('no_py')+'</p></div></td></tr>';return;}
+  [...DB.payments].reverse().forEach(p=>{
+    tb.innerHTML+='<tr>'+
+      '<td><div class="mrow">'+avEl(mName(p.memberId))+'<span>'+mName(p.memberId)+'</span></div></td>'+
+      '<td style="font-weight:800;color:var(--accent)">'+Number(p.amount).toLocaleString()+' '+t('c')+'</td>'+
+      '<td>'+pMth(p)+'</td><td>'+p.date+'</td>'+
+      '<td style="color:var(--text2);font-size:12px">'+(pDs(p)||'—')+'</td>'+
+      '<td><span class="bdg '+(p.paid?'bg':'by')+'">'+(p.paid?t('p_pa'):t('p_pn'))+'</span></td></tr>';
+  });
+}
+
+/* ── REPORTS ── */
+function renderRep(){
+  txt('rch-t',t('ch_t'));txt('rp-sd',t('rp_sd'));txt('rp-cp',t('rp_cp'));txt('rp-pm',t('rp_pm'));
+  const rev=DB.payments.filter(p=>p.paid).reduce((a,p)=>a+p.amount,0);
+  document.getElementById('rp-stats').innerHTML=
+    '<div class="sc o"><div class="sc-v">'+DB.members.length+'</div><div class="sc-l"><i class="fas fa-users"></i> '+t('rp_tot')+'</div></div>'+
+    '<div class="sc g"><div class="sc-v">'+rev.toLocaleString()+'</div><div class="sc-l"><i class="fas fa-coins"></i> '+t('rp_rev')+' ('+t('c')+')</div></div>'+
+    '<div class="sc b"><div class="sc-v">'+DB.members.filter(m=>m.status==='active').length+'</div><div class="sc-l"><i class="fas fa-user-check"></i> '+t('rp_act')+'</div></div>';
+  buildChart('rch-bars','rch-tot');
+  const sd=document.getElementById('rp-sub');sd.innerHTML='';
+  const pc={};DB.subscriptions.forEach(s=>{const n=pName(s.planId);pc[n]=(pc[n]||0)+1;});
+  const mx=Math.max(...Object.values(pc),1);
+  if(Object.keys(pc).length)Object.entries(pc).forEach(([n,c])=>{sd.innerHTML+='<div class="br"><div class="brl">'+n+'</div><div class="brt"><div class="brf" style="width:'+Math.round(c/mx*100)+'%;background:var(--accent)"></div></div><div class="brn">'+c+'</div></div>';});
+  else sd.innerHTML='<div style="color:var(--text2);font-size:13px">'+t('no_d')+'</div>';
+  const cp=document.getElementById('rp-cls');cp.innerHTML='';
+  DB.classes.forEach(c=>{cp.innerHTML+='<div class="br"><div class="brl">'+cNm(c)+'</div><div class="brt"><div class="brf" style="width:'+(Math.random()*65+25)+'%;background:var(--teal)"></div></div><div class="brn">'+c.capacity+'</div></div>';});
+  const methods={};DB.payments.filter(p=>p.paid).forEach(p=>{const k=pMth(p);methods[k]=(methods[k]||0)+p.amount;});
+  document.getElementById('rp-pay').innerHTML=Object.entries(methods).map(([m,v])=>'<div class="psc" style="min-width:130px"><div class="psv">'+v.toLocaleString()+'</div><div class="psl">'+m+'</div></div>').join('');
+}
+
+/* ── SETTINGS ── */
+function renderSettings(){
+  txt('s-id',t('s_id'));txt('s-nl',t('s_nl'));txt('s-il',t('s_il'));txt('s-sl',t('s_sl'));txt('s-sv',t('s_sv'));
+  txt('s-th',t('s_th'));txt('s-thl',t('s_thl'));txt('s-ac',t('s_ac'));txt('s-la',t('s_la'));txt('s-lo',t('s_lo'));
+  txt('s-lg',t('logged_as')+': '+(CU?CU.email:'—'));
+  document.getElementById('s-ni').value=CFG.gymName;
+  document.getElementById('s-ii').value=CFG.gymIcon;
+  document.getElementById('s-si').value=CFG.gymSub||'';
+  const sw=document.getElementById('thsw');sw.innerHTML='';
+  Object.entries(THEMES_MAP).forEach(([k,v])=>{
+    const on=CFG.theme===k||((!CFG.theme)&&k==='orange');
+    sw.innerHTML+='<div class="tsw '+(on?'on':'')+'" onclick="pickTheme(\''+k+'\')" style="background:'+v.a+'" title="'+t('col_'+k[0])+'"></div>';
+  });
+}
+window.pickTheme=function(k){CFG.theme=k;applyTheme(k);renderSettings();};
+window.saveCFG_btn=async function(){
+  CFG.gymName=document.getElementById('s-ni').value.trim()||'PowerGym';
+  CFG.gymIcon=document.getElementById('s-ii').value.trim()||'🏋️';
+  CFG.gymSub=document.getElementById('s-si').value.trim();
+  applyCFG();
+  try{await saveCFG_fs();toast('<i class="fas fa-check-circle"></i> '+t('tok_cfg'));}catch(e){toast('<i class="fas fa-times-circle"></i> '+t('tok_er'),'er');}
+};
+function applyCFG(){
+  document.title=CFG.gymName;
+  txt('gnm',CFG.gymName);txt('gsub',CFG.gymSub||t('logo_sub'));
+  document.getElementById('gico').innerHTML='<i class="fas fa-dumbbell"></i>';
+  document.getElementById('aico').innerHTML='<i class="fas fa-dumbbell"></i>';
+  txt('agn',CFG.gymName);
+}
+
+/* ── MODALS (unchanged) ── */
+window.openM=function(type){
+  const box=document.getElementById('mb');
+  document.getElementById('mov').classList.add('open');
+  const sf='<div class="mft"><button class="btn bto" id="msv"><i class="fas fa-save"></i> '+t('m_sv')+'</button><button class="btn btg" onclick="closeMov()"><i class="fas fa-times"></i> '+t('m_cn')+'</button></div>';
+  const durOpts=t('dur_opts').map((o,i)=>'<option value="'+t('dur_vals')[i]+'">'+o+'</option>').join('');
+
+  if(type==='member'){
+    box.innerHTML='<h3><i class="fas fa-user-plus"></i> '+t('m_new_mb')+'</h3>'+
+    '<div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:18px">'+
+    '<div style="font-size:11px;font-weight:800;color:var(--accent);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px"><i class="fas fa-credit-card"></i> '+t('m_sub_sec')+'</div>'+
+    '<div class="fg">'+
+    '<div class="fgr"><label class="fl">'+t('m_sub_dur')+'</label><select class="fi" id="f-dur" onchange="calcME()">'+durOpts+'</select></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_start')+'</label><input class="fi" type="date" id="f-sd" value="'+today()+'" oninput="calcME()"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_end')+'</label><input class="fi" type="date" id="f-ed" readonly></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_pay_mth')+'</label><select class="fi" id="f-mth"><option>'+t('p_ca')+'</option><option>'+t('p_cd')+'</option><option>'+t('p_wa')+'</option></select></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_sub_tot')+'</label><input class="fi" type="number" id="f-tot" placeholder="0" oninput="calcRem()"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_sub_paid')+'</label><input class="fi" type="number" id="f-paid" placeholder="0" oninput="calcRem()"></div>'+
+    '<div class="fgr full"><label class="fl">'+t('m_sub_rem')+'</label><input class="fi" type="number" id="f-rem" readonly style="color:var(--red)"></div>'+
+    '</div></div>'+
+    '<div class="fg">'+
+    '<div class="fgr"><label class="fl">'+t('m_nm')+'</label><input class="fi" id="f-nm" placeholder="'+t('m_nm_ph')+'"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_ph')+'</label><input class="fi" id="f-ph" placeholder="01X XXXXXXXX"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_em')+'</label><input class="fi" id="f-em" type="email"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_gn')+'</label><select class="fi" id="f-gn"><option value="male">'+t('m_gm')+'</option><option value="female">'+t('m_gf')+'</option></select></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_jd')+'</label><input class="fi" type="date" id="f-jd" value="'+today()+'"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_st')+'</label><select class="fi" id="f-st"><option value="active">'+t('s_act_o')+'</option><option value="frozen">'+t('s_frz_o')+'</option></select></div>'+
+    '<div class="fgr full"><label class="fl">'+t('m_nt')+'</label><textarea class="fi" id="f-nt" rows="2" placeholder="'+t('m_nt_ph')+'"></textarea></div>'+
+    '</div>'+sf;
+    document.getElementById('msv').onclick=saveMb;
+    setTimeout(()=>{calcME();calcRem();},60);
+  } else if(type==='plan'){
+    box.innerHTML='<h3><i class="fas fa-tags"></i> '+t('m_new_pl')+'</h3><div class="fg">'+
+    '<div class="fgr"><label class="fl">'+t('m_pl_ar')+'</label><input class="fi" id="fp-ar" placeholder="شهري"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_pl_en')+'</label><input class="fi" id="fp-en" placeholder="Monthly"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_pl_dur')+'</label><input class="fi" type="number" id="fp-dr" placeholder="30"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_pl_pr')+'</label><input class="fi" type="number" id="fp-pr" placeholder="350"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_pl_col')+'</label><select class="fi" id="fp-cl"><option value="orange">'+t('col_o')+'</option><option value="red">'+t('col_r')+'</option><option value="blue">'+t('col_b')+'</option><option value="green">'+t('col_g')+'</option><option value="purple">'+t('col_p')+'</option></select></div>'+
+    '<div class="fgr full"><label class="fl">'+t('m_pl_ds')+'</label><input class="fi" id="fp-ds" placeholder="..."></div>'+
+    '</div>'+sf;
+    document.getElementById('msv').onclick=savePlan;
+  } else if(type==='subscription'){
+    const mo=DB.members.map(m=>'<option value="'+m.id+'">'+(lang==='ar'?m.name_ar:m.name_en)+'</option>').join('');
+    const po=DB.plans.map(p=>'<option value="'+p.id+'">'+(lang==='ar'?p.name_ar:p.name_en)+' — '+p.price+' '+t('c')+'</option>').join('');
+    box.innerHTML='<h3><i class="fas fa-ticket-alt"></i> '+t('m_new_su')+'</h3><div class="fg">'+
+    '<div class="fgr"><label class="fl">'+t('m_mb')+'</label><select class="fi" id="fs-mb">'+mo+'</select></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_pl')+'</label><select class="fi" id="fs-pl" onchange="calcSE()">'+po+'</select></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_start')+'</label><input class="fi" type="date" id="fs-sd" value="'+today()+'" oninput="calcSE()"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_end')+'</label><input class="fi" type="date" id="fs-ed" readonly></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_pay_mth')+'</label><select class="fi" id="fs-mth"><option>'+t('p_ca')+'</option><option>'+t('p_cd')+'</option><option>'+t('p_wa')+'</option></select></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_total')+'</label><input class="fi" type="number" id="fs-tot" placeholder="0"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_paid')+'</label><input class="fi" type="number" id="fs-paid" placeholder="0" oninput="calcSR()"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_rem')+'</label><input class="fi" type="number" id="fs-rem" readonly style="color:var(--red)"></div>'+
+    '</div>'+sf;
+    document.getElementById('msv').onclick=saveSub;
+    setTimeout(calcSE,60);
+  } else if(type==='class'){
+    const tr=DB.staff.filter(s=>s.role_ar?.includes('مدرب')||s.role_en?.includes('Trainer')||s.role_en?.includes('Instructor'));
+    const to=tr.map(s=>'<option>'+s.name+'</option>').join('')+'<option>'+t('ext_tr')+'</option>';
+    const dc=L.ar.days.map((d,i)=>'<label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text)"><input type="checkbox" class="cday" data-ar="'+d+'" data-en="'+L.en.days[i]+'"> '+(lang==='ar'?d:L.en.days[i])+'</label>').join('');
+    box.innerHTML='<h3><i class="fas fa-dumbbell"></i> '+t('m_new_cl')+'</h3><div class="fg">'+
+    '<div class="fgr"><label class="fl">'+t('m_cl_ar')+'</label><input class="fi" id="fc-ar" placeholder="كارديو صباحي"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_cl_en')+'</label><input class="fi" id="fc-en" placeholder="Morning Cardio"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_tr')+'</label><select class="fi" id="fc-tr">'+to+'</select></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_ti')+'</label><input class="fi" type="time" id="fc-ti" value="09:00"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_du')+'</label><input class="fi" type="number" id="fc-du" value="60"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_ca')+'</label><input class="fi" type="number" id="fc-ca" value="20"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_ty')+'</label><select class="fi" id="fc-ty"><option value="كارديو|Cardio">'+t('t_ca')+'</option><option value="بدني|Strength">'+t('t_st')+'</option><option value="يوغا|Yoga">'+t('t_yo')+'</option><option value="مختلط|Mixed">'+t('t_mi')+'</option></select></div>'+
+    '<div class="fgr full"><label class="fl">'+t('m_dy')+'</label><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">'+dc+'</div></div>'+
+    '</div>'+sf;
+    document.getElementById('msv').onclick=saveCls;
+  } else if(type==='staff'){
+    box.innerHTML='<h3><i class="fas fa-user-tie"></i> '+t('m_new_sf')+'</h3><div class="fg">'+
+    '<div class="fgr"><label class="fl">'+t('m_sf_n')+'</label><input class="fi" id="fsf-n"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_sf_r')+'</label><select class="fi" id="fsf-r"><option>'+t('r_tr')+'</option><option>'+t('r_yo')+'</option><option>'+t('r_ca')+'</option><option>'+t('r_re')+'</option><option>'+t('r_ma')+'</option><option>'+t('r_mn')+'</option></select></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_ph')+'</label><input class="fi" id="fsf-p" placeholder="01X XXXXXXXX"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_sf_s')+'</label><input class="fi" type="number" id="fsf-s" placeholder="3000"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_sf_h')+'</label><input class="fi" type="date" id="fsf-h" value="'+today()+'"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_st')+'</label><select class="fi" id="fsf-st"><option value="active">'+t('s_act_o')+'</option><option value="inactive">'+t('s_ina_o')+'</option></select></div>'+
+    '</div>'+sf;
+    document.getElementById('msv').onclick=saveSf;
+  } else if(type==='shift'){
+    const sc=DB.staff.map(s=>'<label style="display:flex;align-items:center;gap:8px;padding:10px;background:var(--bg3);border-radius:10px;font-size:13px;cursor:pointer"><input type="checkbox" value="'+s.id+'" name="shs"> '+s.name+' — '+sRl(s)+'</label>').join('');
+    box.innerHTML='<h3><i class="fas fa-clock"></i> '+t('m_new_sh')+'</h3><div class="fg">'+
+    '<div class="fgr"><label class="fl">'+t('m_sh_ar')+'</label><input class="fi" id="fsh-ar" placeholder="الشيفت الصباحي"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_sh_en')+'</label><input class="fi" id="fsh-en" placeholder="Morning Shift"></div>'+
+    '<div class="fgr full"><label class="fl">'+t('m_sh_p')+'</label><input class="fi" id="fsh-t" placeholder="'+t('m_sh_ph')+'"></div>'+
+    '<div class="fgr full"><label class="fl">'+t('m_sh_as')+'</label><div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">'+(sc||('<div style="color:var(--text2);font-size:13px">'+(lang==='ar'?'أضف موظفين أولاً':'Add staff first')+'</div>'))+'</div></div>'+
+    '</div>'+sf;
+    document.getElementById('msv').onclick=saveSh;
+  } else if(type==='payment'){
+    const mo=DB.members.map(m=>'<option value="'+m.id+'">'+(lang==='ar'?m.name_ar:m.name_en)+'</option>').join('');
+    box.innerHTML='<h3><i class="fas fa-money-bill-wave"></i> '+t('m_new_py')+'</h3><div class="fg">'+
+    '<div class="fgr"><label class="fl">'+t('m_mb')+'</label><select class="fi" id="fpy-m">'+mo+'</select></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_py_am')+'</label><input class="fi" type="number" id="fpy-a" placeholder="0"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_pay_mth')+'</label><select class="fi" id="fpy-mth"><option>'+t('p_ca')+'</option><option>'+t('p_cd')+'</option><option>'+t('p_wa')+'</option></select></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_py_dt')+'</label><input class="fi" type="date" id="fpy-d" value="'+today()+'"></div>'+
+    '<div class="fgr"><label class="fl">'+t('m_st')+'</label><select class="fi" id="fpy-st"><option value="1">'+t('p_pa')+'</option><option value="0">'+t('p_pn')+'</option></select></div>'+
+    '<div class="fgr full"><label class="fl">'+t('m_py_ds')+'</label><input class="fi" id="fpy-ds" placeholder="'+t('m_py_ph')+'"></div>'+
+    '</div>'+sf;
+    document.getElementById('msv').onclick=savePy;
+  }
+};
+
+/* CALC (unchanged) */
+window.calcME=function(){const s=document.getElementById('f-sd'),e=document.getElementById('f-ed'),d=document.getElementById('f-dur');if(!s||!e||!d||!s.value)return;const ed=new Date(s.value);ed.setDate(ed.getDate()+parseInt(d.value||30));e.value=ed.toISOString().split('T')[0];};
+window.calcRem=function(){const t2=parseFloat(document.getElementById('f-tot')?.value||0);const p=parseFloat(document.getElementById('f-paid')?.value||0);const r=document.getElementById('f-rem');if(r)r.value=Math.max(0,t2-p);};
+window.calcSE=function(){const ps=document.getElementById('fs-pl'),si=document.getElementById('fs-sd'),ei=document.getElementById('fs-ed');if(!ps||!si||!ei||!si.value)return;const p=DB.plans.find(x=>x.id===ps.value);if(!p)return;const e=new Date(si.value);e.setDate(e.getDate()+p.duration);ei.value=e.toISOString().split('T')[0];const tot=document.getElementById('fs-tot');if(tot&&!tot.value)tot.value=p.price;};
+window.calcSR=function(){const t2=parseFloat(document.getElementById('fs-tot')?.value||0);const p=parseFloat(document.getElementById('fs-paid')?.value||0);const r=document.getElementById('fs-rem');if(r)r.value=Math.max(0,t2-p);};
+
+/* SAVE (unchanged) */
+async function saveMb(){
+  const nm=document.getElementById('f-nm').value.trim();
+  if(!nm){toast('<i class="fas fa-exclamation-circle"></i> '+t('err_n'),'er');return;}
+  const dur=parseInt(document.getElementById('f-dur').value||30);
+  const sd=document.getElementById('f-sd').value;
+  const ed=document.getElementById('f-ed').value;
+  const tot=parseFloat(document.getElementById('f-tot').value||0);
+  const paid=parseFloat(document.getElementById('f-paid').value||0);
+  const mth=document.getElementById('f-mth').value;
+  const st=document.getElementById('f-st').value;
+  try{
+    const mR=await fadd('members',{name_ar:nm,name_en:nm,phone:document.getElementById('f-ph').value,email:document.getElementById('f-em').value,gender:document.getElementById('f-gn').value,joinDate:document.getElementById('f-jd').value,status:st,notes:document.getElementById('f-nt').value});
+    if(dur&&sd)await fadd('subscriptions',{memberId:mR.id,planId:'',startDate:sd,endDate:ed,duration:dur,amount:tot,paidAmount:paid,remainAmount:Math.max(0,tot-paid),method_ar:mth,method_en:mth,status:st});
+    if(paid>0)await fadd('payments',{memberId:mR.id,amount:paid,method_ar:mth,method_en:mth,date:sd,paid:true,desc_ar:'اشتراك '+dur+' يوم',desc_en:dur+' day sub'});
+    toast('<i class="fas fa-check-circle"></i> '+t('tok_ok'));closeMov();
+  }catch(e){console.error(e);toast('<i class="fas fa-times-circle"></i> '+t('tok_er'),'er');}
+}
+async function savePlan(){
+  const ar=document.getElementById('fp-ar').value.trim();
+  if(!ar){toast(lang==='ar'?'أدخل اسم الباقة':'Enter plan name','er');return;}
+  const en=document.getElementById('fp-en').value.trim()||ar;
+  const ds=document.getElementById('fp-ds').value;
+  try{await fadd('plans',{name_ar:ar,name_en:en,duration:parseInt(document.getElementById('fp-dr').value)||30,price:parseInt(document.getElementById('fp-pr').value)||0,color:document.getElementById('fp-cl').value,desc_ar:ds,desc_en:ds});toast('<i class="fas fa-check-circle"></i> '+t('tok_ok'));closeMov();}
+  catch(e){toast('<i class="fas fa-times-circle"></i> '+t('tok_er'),'er');}
+}
+async function saveSub(){
+  const mid=document.getElementById('fs-mb').value;
+  const pid=document.getElementById('fs-pl').value;
+  const plan=DB.plans.find(p=>p.id===pid);
+  const mth=document.getElementById('fs-mth').value;
+  const tot=parseFloat(document.getElementById('fs-tot').value||plan?.price||0);
+  const paid=parseFloat(document.getElementById('fs-paid').value||tot);
+  try{
+    await fadd('subscriptions',{memberId:mid,planId:pid,startDate:document.getElementById('fs-sd').value,endDate:document.getElementById('fs-ed').value,duration:plan?.duration||0,amount:tot,paidAmount:paid,remainAmount:Math.max(0,tot-paid),method_ar:mth,method_en:mth,status:'active'});
+    await fset('members',mid,{status:'active'});
+    toast('<i class="fas fa-check-circle"></i> '+t('tok_ok'));closeMov();
+  }catch(e){toast('<i class="fas fa-times-circle"></i> '+t('tok_er'),'er');}
+}
+async function saveCls(){
+  const ar=document.getElementById('fc-ar').value.trim();
+  if(!ar){toast(lang==='ar'?'أدخل اسم الحصة':'Enter class name','er');return;}
+  const en=document.getElementById('fc-en').value.trim()||ar;
+  const cbs=Array.from(document.querySelectorAll('.cday:checked'));
+  const[ta,te]=(document.getElementById('fc-ty').value||'كارديو|Cardio').split('|');
+  try{await fadd('classes',{name_ar:ar,name_en:en,trainer:document.getElementById('fc-tr').value,time:document.getElementById('fc-ti').value,duration:parseInt(document.getElementById('fc-du').value)||60,capacity:parseInt(document.getElementById('fc-ca').value)||20,type_ar:ta,type_en:te,days_ar:cbs.map(c=>c.dataset.ar),days_en:cbs.map(c=>c.dataset.en)});toast('<i class="fas fa-check-circle"></i> '+t('tok_ok'));closeMov();}
+  catch(e){toast('<i class="fas fa-times-circle"></i> '+t('tok_er'),'er');}
+}
+async function saveSf(){
+  const n=document.getElementById('fsf-n').value.trim();
+  if(!n){toast(lang==='ar'?'أدخل اسم الموظف':'Enter name','er');return;}
+  const r=document.getElementById('fsf-r').value;
+  try{await fadd('staff',{name:n,role_ar:r,role_en:r,phone:document.getElementById('fsf-p').value,salary:parseInt(document.getElementById('fsf-s').value)||0,joinDate:document.getElementById('fsf-h').value,status:document.getElementById('fsf-st').value});toast('<i class="fas fa-check-circle"></i> '+t('tok_ok'));closeMov();}
+  catch(e){toast('<i class="fas fa-times-circle"></i> '+t('tok_er'),'er');}
+}
+async function saveSh(){
+  const ar=document.getElementById('fsh-ar').value.trim();
+  if(!ar){toast(lang==='ar'?'أدخل اسم الشيفت':'Enter name','er');return;}
+  const en=document.getElementById('fsh-en').value.trim()||ar;
+  const ids=Array.from(document.querySelectorAll('input[name="shs"]:checked')).map(c=>c.value);
+  try{await fadd('shifts',{name_ar:ar,name_en:en,time:document.getElementById('fsh-t').value,staffIds:ids});toast('<i class="fas fa-check-circle"></i> '+t('tok_ok'));closeMov();}
+  catch(e){toast('<i class="fas fa-times-circle"></i> '+t('tok_er'),'er');}
+}
+async function savePy(){
+  const mid=document.getElementById('fpy-m').value;
+  const mv=document.getElementById('fpy-mth').value;
+  const paid=document.getElementById('fpy-st').value==='1';
+  const ds=document.getElementById('fpy-ds').value;
+  try{await fadd('payments',{memberId:mid,amount:parseInt(document.getElementById('fpy-a').value)||0,method_ar:mv,method_en:mv,date:document.getElementById('fpy-d').value,paid,desc_ar:ds,desc_en:ds});toast('<i class="fas fa-check-circle"></i> '+t('tok_ok'));closeMov();}
+  catch(e){toast('<i class="fas fa-times-circle"></i> '+t('tok_er'),'er');}
+}
+
+/* EDIT (unchanged) */
+window.editMb=function(id){
+  const m=DB.members.find(x=>x.id===id);if(!m)return;
+  openM('member');
+  setTimeout(()=>{
+    document.getElementById('f-nm').value=lang==='ar'?m.name_ar:m.name_en;
+    document.getElementById('f-ph').value=m.phone||'';
+    document.getElementById('f-em').value=m.email||'';
+    document.getElementById('f-gn').value=m.gender||'male';
+    document.getElementById('f-jd').value=m.joinDate||today();
+    document.getElementById('f-st').value=m.status||'active';
+    document.getElementById('f-nt').value=m.notes||'';
+    document.getElementById('msv').onclick=async()=>{
+      const n=document.getElementById('f-nm').value;
+      try{await fset('members',id,{name_ar:n,name_en:n,phone:document.getElementById('f-ph').value,email:document.getElementById('f-em').value,gender:document.getElementById('f-gn').value,joinDate:document.getElementById('f-jd').value,status:document.getElementById('f-st').value,notes:document.getElementById('f-nt').value});toast('<i class="fas fa-check-circle"></i> '+t('tok_ok'));closeMov();}
+      catch(e){toast('<i class="fas fa-times-circle"></i> '+t('tok_er'),'er');}
+    };
+  },60);
+};
+window.editSf=function(id){
+  const s=DB.staff.find(x=>x.id===id);if(!s)return;
+  openM('staff');
+  setTimeout(()=>{
+    document.getElementById('fsf-n').value=s.name||'';
+    document.getElementById('fsf-r').value=sRl(s);
+    document.getElementById('fsf-p').value=s.phone||'';
+    document.getElementById('fsf-s').value=s.salary||0;
+    document.getElementById('fsf-h').value=s.joinDate||today();
+    document.getElementById('fsf-st').value=s.status||'active';
+    document.getElementById('msv').onclick=async()=>{
+      const r=document.getElementById('fsf-r').value;
+      try{await fset('staff',id,{name:document.getElementById('fsf-n').value,role_ar:r,role_en:r,phone:document.getElementById('fsf-p').value,salary:parseInt(document.getElementById('fsf-s').value)||0,joinDate:document.getElementById('fsf-h').value,status:document.getElementById('fsf-st').value});toast('<i class="fas fa-check-circle"></i> '+t('tok_ok'));closeMov();}
+      catch(e){toast('<i class="fas fa-times-circle"></i> '+t('tok_er'),'er');}
+    };
+  },60);
+};
+window.delItem=async function(col,id){if(!confirm(t('del_cf')))return;try{await fdel(col,id);toast('<i class="fas fa-trash-alt"></i> '+t('tok_del'));}catch(e){toast('<i class="fas fa-times-circle"></i> '+t('tok_er'),'er');}};
+window.closeMov=()=>document.getElementById('mov').classList.remove('open');
+window.closeMovEv=function(e){if(e.target===document.getElementById('mov'))closeMov();};
+document.getElementById('mov').onclick=window.closeMovEv;
+window.quickAdd=function(){const p=document.querySelector('.pg.on')?.id?.replace('pg-','');const m={dashboard:'member',members:'member',renewals:'subscription',subscriptions:'subscription',classes:'class',staff:'staff',shifts:'shift',payments:'payment',schedule:'class',settings:'member'};openM(m[p]||'member');};
+
+/* ── LANGUAGE ── */
+window.setLang=function(l){
+  lang=l;localStorage.setItem('gl',l);
+  const h=document.getElementById('HR');h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  document.getElementById('lb-ar').classList.toggle('on',l==='ar');
+  document.getElementById('lb-en').classList.toggle('on',l==='en');
+  applyLang();
+  const p=document.querySelector('.pg.on')?.id?.replace('pg-','');
+  if(p){setTopbar(p);renderPage(p);}
+};
+function applyLang(){
+  ['nl-m','ni-d','nl-mb','ni-mb','ni-rn','ni-su','nl-sc','ni-cl','ni-sk','nl-st','ni-sf','ni-sh','nl-fi','ni-py','ni-rp','nl-sy','ni-se','qadd-l'].forEach(id=>txt(id,t(id.replace(/-/g,'_'))));
+  const gs=document.getElementById('gsr');if(gs)gs.placeholder=t('srch_ph');
+  txt('gsub',CFG.gymSub||t('logo_sub'));
+  applyAuthLang();
+}
+function applyAuthLang(){
+  txt('asub',t('auth_sub'));
+  txt('al-e',t('lbl_e'));txt('al-p',t('lbl_p'));
+  document.getElementById('ai-e').placeholder=t('lbl_e');
+  document.getElementById('ai-p').placeholder=t('lbl_p');
+  txt('asub-btn',t('btn_li'));
+}
+
+/* ── SIDEBAR MOBILE ── */
+window.togSB=()=>{document.getElementById('SB').classList.toggle('open');document.getElementById('sov').classList.toggle('show');};
+window.closeSB=()=>{document.getElementById('SB').classList.remove('open');document.getElementById('sov').classList.remove('show');};
+
+/* ── BOOT ── */
+txt('ltxt',lang==='ar'?'جاري التحميل...':'Loading...');
+applyLang();
+</script>
+</body>
+</html>
